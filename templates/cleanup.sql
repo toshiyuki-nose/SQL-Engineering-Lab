@@ -1,0 +1,14 @@
+-- Optional cleanup plan / Course {{COURSE}} / Lesson {{LESSON}} / {{TOPIC}}
+-- Author worksheet only. Omit for the read-only bookstore example.
+-- Purpose / approved login / current schema / PDB / required privileges:
+-- Run after verification only. List exact targets and evidence of ownership.
+-- Confirm each target was created for this run. A name prefix is not proof.
+-- Preserve shared objects, learner changes, logs and all unrelated data.
+-- Check dependencies and specify safe removal order:
+-- Preview affected keys and counts with the same filter before any deletion.
+-- Expected impact / recovery method / explicit approval for each operation:
+-- State how pending work is handled. DDL cannot be undone with ROLLBACK.
+-- Stop on missing evidence, unexpected counts, an absent target or an error.
+-- Do not retry, commit, roll back or exit automatically.
+-- Post-check: expected remaining objects and rows, including shared data:
+-- Repeat-run behavior and how to report incomplete cleanup:
