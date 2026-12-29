@@ -1,0 +1,48 @@
+name: Validate SQL Engineering Lab
+
+'on':
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Repository validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Validate courses, files and links
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Capture stderr too, including incomplete scans (exit 2).
+          $PSNativeCommandUseErrorActionPreference = $false
+          $lines = & pwsh -NoProfile -NonInteractive -File ./scripts/validate_repository.ps1 2>&1
+          $code = $LASTEXITCODE
+
+          foreach ($line in $lines) {
+              $text = [string]$line
+              if ($text -match '^\[(WARN|ERROR)\] (.*)$') {
+                  $level = if ($Matches[1] -eq 'WARN') { 'warning' } else { 'error' }
+                  $message = $Matches[2].Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+                  Write-Host "::$($level)::$message"
+              } else {
+                  Write-Host "Validator: $text"
+              }
+          }
+
+          # Warnings alone are non-blocking. Never hide a failed or incomplete scan.
+          switch ($code) {
+              0 { Write-Host 'Validation completed.' }
+              1 { Write-Host '::error::Repository validation failed.' }
+              2 { Write-Host '::error::Repository scan could not be completed.' }
+              default { Write-Host "::error::Unexpected validator exit code $code." }
+          }
+          exit $code

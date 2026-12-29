@@ -1,0 +1,15 @@
+-- Optional setup plan / Course {{COURSE}} / Lesson {{LESSON}} / {{TOPIC}}
+-- Author worksheet only. Omit for the read-only bookstore example.
+-- Purpose and reason a query-local sample is insufficient:
+-- Approved login / current schema / PDB / required privileges:
+-- Exact lesson-owned objects, synthetic rows and expected counts:
+-- Dependencies and execution order: preflight, setup, verification, lesson.
+-- Confirm the owner and absence of name collisions before creating anything.
+-- If an object already exists or the session is unexpected, stop and report.
+-- Never drop an existing object to make setup succeed.
+-- Describe repeat-run behavior and recovery from partial setup:
+-- DDL can commit earlier work even when the DDL fails. Isolate it from DML.
+-- Document approval for each change and transaction decision before execution.
+-- Record how to identify objects created by this run for later cleanup.
+-- Verification query and expected keys / counts:
+-- Stop on error. Do not retry, commit, roll back or exit automatically.

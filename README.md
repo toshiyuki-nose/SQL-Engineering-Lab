@@ -6,15 +6,30 @@ A hands-on SQL and database engineering learning project built around **Oracle D
 
 ---
 
+## はじめての方へ
+
+> 「明日は書店の発注日です。在庫が少ない本を、急ぎの順に一覧にしてもらえますか？」
+
+最初の仕事は、発注担当者に質問を返すことです。「少ない」とは何冊でしょう。まだ棚を確認していない本は、在庫ゼロと同じ扱いでよいでしょうか。
+
+**[最初の案件に取り組む — 書店の発注リスト](docs/development_workflow.md)**
+
+架空の6冊を使います。Oracle や Git の準備ができていなくても、紙とペンで始められます。まず一覧に載る本を予想し、次に SQL を書き、発注条件が変わったら修正します。最後に、どの本が増えたのかを担当者に伝えます。
+
+| やりたいこと | 入口 |
+|---|---|
+| SQL を初めて読む | [列を選ぶ](course02_sql_fundamentals/lesson01_select_basics/course02_lesson01.md) → [行を絞る](course02_sql_fundamentals/lesson02_filtering_rows/course02_lesson02.md) → [並べ替える](course02_sql_fundamentals/lesson03_sorting_results/course02_lesson03.md) |
+| 自分の SQL と解答例を比較する | [演習シート](templates/lesson.md)のヒントと解答を必要なところだけ開く |
+| Oracle で試す準備をする | [安全ガイド](docs/database_safety.md)を読み、[Course 01](course01_oracle_environment/course01_README.md)で環境を確認する |
+| 教材を改善する | [変更の進め方とレビュー基準](CONTRIBUTING.md)を確認する |
+
+教材本編は英語です。日本語の開発手順では、依頼を表す *ticket* や変更後の再確認を表す *regression test* も、具体例と一緒に説明します。
+
 ## Overview
 
-**SQL-Engineering-Lab** is a structured learning repository for practicing SQL through real database exercises.
+Practice Oracle SQL by taking a request from a bookstore buyer, predicting the result, writing a query and testing a change. Start with the [six-book exercise](templates/lesson.md) on paper. Use the [SQL worksheet](templates/lesson.sql) for your own attempts. The worksheet contains comments only.
 
-Rather than focusing on syntax alone, the project emphasizes writing, executing, verifying, and improving SQL in an Oracle environment. The curriculum also introduces relational database design and schema objects, with execution plans and performance tuning identified as potential future topics.
-
-The goal is simple:
-
-> **Become a database engineer, not just someone who can write SQL.**
+The courses below build from the first SELECT to relational design and schema objects. Read each lesson's prerequisites before running its scripts. Some lessons change data or create objects.
 
 ---
 
@@ -143,20 +158,28 @@ For the documented schema inventory, tables, constraints, indexes, and environme
 
 ## Repository Structure
 
-The following tree highlights the course directories and environment documentation. It is not an exhaustive listing of every file.
+The main directories cover the curriculum, practice materials and repository checks.
 
 ```text
 SQL-Engineering-Lab/
 ├── README.md
+├── CONTRIBUTING.md
+├── AGENTS.md
 ├── .gitattributes
+├── .github/workflows/validate.yml
 ├── course01_oracle_environment/
 ├── course02_sql_fundamentals/
 ├── course03_multiple_tables_and_relationships/
 ├── course04_data_manipulation_and_transactions/
 ├── course05_advanced_sql_queries/
 ├── course06_database_design_and_schema_objects/
-└── docs/
-    └── oracle_environment.md
+├── docs/
+│   ├── database_safety.md
+│   ├── development_workflow.md
+│   ├── oracle_environment.md
+│   └── sql_standards.md
+├── scripts/validate_repository.ps1
+└── templates/
 ```
 
 Each course contains lesson documentation and supporting SQL exercises. Files follow a consistent naming convention:
@@ -175,16 +198,13 @@ Each course contains lesson documentation and supporting SQL exercises. Files fo
 
 ## Learning Workflow
 
-The exercises emphasize a repeatable, hands-on process:
+1. Ask the requester what one output row means and how to treat missing values.
+2. Predict the result from a small sample. Write your first query before opening the answer.
+3. Check the IDs, values and order. Record any difference between expected and observed results.
+4. Keep version 1. Change one rule, then test the rules that should still hold.
+5. Explain the change to the requester and give a reviewer evidence for your decision.
 
-1. Read the lesson and understand the objective.
-2. Write or review the SQL statements.
-3. Execute the SQL in Oracle Database.
-4. Inspect the results and verify the expected behavior.
-5. Compare alternative approaches where appropriate.
-6. Complete the exercises and review the engineering notes.
-
-As future courses introduce performance engineering, this workflow may expand to include execution-plan analysis and SQL tuning.
+For database work, follow the [safety guide](docs/database_safety.md). For lesson changes, use the [SQL standards](docs/sql_standards.md) and [contribution guide](CONTRIBUTING.md). The repository validator checks files and links. It does not run the queries.
 
 ---
 
