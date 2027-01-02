@@ -1,4 +1,30 @@
-# Lesson 05 — Transactions and COMMIT / ROLLBACK
+# Course 04 · Lesson 05 — Transactions and COMMIT / ROLLBACK
+
+[← 前の課題](../lesson04_merge_and_upsert/course04_lesson04.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson06_data_integrity_and_safe_dml_practices/course04_lesson06.md)
+
+## 取り消せる範囲を判断する
+
+Course 03 の Lesson 04 まで準備した練習用データと、新しい専用セッションが必要です。
+
+**予想してみよう**　確定した 5903 は、直後の ROLLBACK で消えますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+確定済みなので残ります。最後の削除とその確定を追い、途中で止まった場合の確認方法を説明します。
+
+</details>
+
+**実行範囲**　更新と確定あり。途中停止時は ID 5903 を確認。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course04_lesson05.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course04_data_manipulation_and_transactions/lesson05_transactions_and_commit_rollback/logs'
+```
+
 
 ## Overview
 
@@ -103,10 +129,10 @@ If unexpected rows or other errors appear, stop and review the log before deleti
 
 ## Execution
 
-Create the lesson and logs folders with the separate PowerShell commands supplied in chat. From the repository root:
+Create the logs directory as shown at the top of this lesson. Connect from the repository root.
 
 ```powershell
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 In SQL*Plus:
@@ -129,3 +155,7 @@ Log output: `course04_data_manipulation_and_transactions/lesson05_transactions_a
 - [ ] Final practice-book count is zero.
 
 **Next:** Lesson 06 — Data Integrity and Safe DML Practices.
+
+---
+
+[← 前の課題](../lesson04_merge_and_upsert/course04_lesson04.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson06_data_integrity_and_safe_dml_practices/course04_lesson06.md)

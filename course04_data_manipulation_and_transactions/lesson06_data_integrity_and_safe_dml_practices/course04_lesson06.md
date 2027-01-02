@@ -1,4 +1,30 @@
-# Lesson 06 — Data Integrity and Safe DML Practices
+# Course 04 · Lesson 06 — Data Integrity and Safe DML Practices
+
+[← 前の課題](../lesson05_transactions_and_commit_rollback/course04_lesson05.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../../course05_advanced_sql_queries/lesson01_case_expressions/course05_lesson01.md)
+
+## 制約違反を切り分ける
+
+Course 03 の Lesson 04 まで準備した練習用データと、新しい専用セッションが必要です。
+
+**予想してみよう**　入力漏れと存在しない参照先では、どこを確認しますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+必須列と親表を別々に確認します。期待した制約名、エラー番号、失敗後の件数を記録します。
+
+</details>
+
+**実行範囲**　表の作成・削除あり。暗黙の確定に注意。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course04_lesson06.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course04_data_manipulation_and_transactions/lesson06_data_integrity_and_safe_dml_practices/logs'
+```
+
 
 ## Overview
 
@@ -133,10 +159,10 @@ The book changes occur after the savepoint and are rolled back before the practi
 
 ## 8. Execution
 
-Create the lesson and `logs` directories using the **separate PowerShell commands provided in the chat**. From the repository root, connect:
+Create the logs directory as shown at the top of this lesson. Connect from the repository root.
 
 ```powershell
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 Then execute:
@@ -161,3 +187,7 @@ Expected output file:
 - [ ] No unexpected Oracle errors.
 
 **Course 04 complete:** INSERT, UPDATE, DELETE, MERGE, transactions, and safe DML practices.
+
+---
+
+[← 前の課題](../lesson05_transactions_and_commit_rollback/course04_lesson05.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../../course05_advanced_sql_queries/lesson01_case_expressions/course05_lesson01.md)

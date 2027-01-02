@@ -1,19 +1,39 @@
-# Lesson 04 — Users, Schemas, and Tablespaces
+# Course 01 · Lesson 04 — Users, Schemas, and Tablespaces
+
+[← 前の課題](../lesson03_sql_clients/course01_lesson03.md) · [Course 01 一覧](../course01_README.md) · [次の課題 →](../lesson05_first_database_objects/course01_lesson05.md)
+
+## 表の所有者を調べる
+
+Oracle の構成と接続先を確認します。既存ユーザーがあれば作成手順を飛ばします。
+
+**予想してみよう**　自分の表や容量を確認するために管理者権限は必要ですか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+USER_TABLES と USER_TS_QUOTAS で自分の範囲を調べます。残りの割当量と表領域全体の空きは別の値です。
+
+</details>
+
+**実行範囲**　参照のみ。学習者は user 版だけを使用。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [管理者用SQL](course01_lesson04_sys.sql) · [演習SQL](course01_lesson04_user.sql)
+
 
 > Understand the Oracle learning environment from both the user and administrator perspectives.
 
 ---
 
-# Overview
+## Overview
 
-In Lesson 02, you created the `SQL_LAB` user with the following statement:
+For reference only, the DBA creates the schema as shown below and then enables login separately. Do not repeat the setup. Tablespace names and quotas in the examples describe a new lab. Existing installations may differ.
 
 ```sql
 CREATE USER SQL_LAB
-IDENTIFIED BY sql_lab
+NO AUTHENTICATION
 DEFAULT TABLESPACE FREEPDB1_DATA
 TEMPORARY TABLESPACE TEMP
-QUOTA UNLIMITED ON FREEPDB1_DATA;
+QUOTA 50M ON FREEPDB1_DATA;
 ```
 
 You also granted the following privileges:
@@ -60,7 +80,7 @@ This makes it easier to understand what a normal database user can see and what 
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you will be able to:
 
@@ -78,7 +98,7 @@ After completing this lesson, you will be able to:
 
 ---
 
-# Recommended Setup
+## Recommended Setup
 
 For this lesson, it is recommended to open **two SQL*Plus terminals** at the same time.
 
@@ -93,12 +113,12 @@ Keep both terminals open throughout the lesson.
 
 ---
 
-# Terminal A — SQL_LAB
+## Terminal A — SQL_LAB
 
 Connect directly to FREEPDB1.
 
 ```text
-sqlplus sql_lab/sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 Verify the session.
@@ -117,7 +137,7 @@ CON_NAME : FREEPDB1
 
 ---
 
-# Terminal B — SYS
+## Terminal B — SYS
 
 Open another terminal.
 
@@ -162,7 +182,7 @@ CON_NAME : FREEPDB1
 
 ---
 
-# Who Am I? Where Am I?
+## Who Am I? Where Am I?
 
 Before inspecting Oracle Database, always establish your current context.
 
@@ -196,7 +216,7 @@ Throughout this lesson, if a result is unexpected, return to these two commands 
 
 ---
 
-# Oracle User
+## Oracle User
 
 An Oracle user is an account used to authenticate and interact with Oracle Database.
 
@@ -230,7 +250,7 @@ What the account is allowed to do
 
 ---
 
-# Oracle Schema
+## Oracle Schema
 
 A schema is a logical collection of database objects owned by a user.
 
@@ -258,7 +278,7 @@ SAMPLE_TABLE  → Object
 
 ---
 
-# User and Schema
+## User and Schema
 
 A user and a schema are closely related in Oracle, but they represent different concepts.
 
@@ -286,7 +306,7 @@ The schema represents the objects owned by that user.
 
 ---
 
-# Current User and Current Schema
+## Current User and Current Schema
 
 In Terminal A, execute:
 
@@ -316,7 +336,7 @@ CURRENT_SCHEMA
 
 ---
 
-# Oracle Data Dictionary
+## Oracle Data Dictionary
 
 Oracle maintains metadata about the database in the **data dictionary**.
 
@@ -341,7 +361,7 @@ DBA_*
 
 ---
 
-# USER_* Views
+## USER_* Views
 
 `USER_*` views describe information related to the current user.
 
@@ -366,7 +386,7 @@ SQL_LAB @ FREEPDB1
 
 ---
 
-# DBA_* Views
+## DBA_* Views
 
 `DBA_*` views provide an administrator-level view of database metadata.
 
@@ -391,7 +411,7 @@ SYS @ FREEPDB1
 
 ---
 
-# Two Perspectives
+## Two Perspectives
 
 Throughout this lesson, you will compare equivalent information using both perspectives.
 
@@ -424,9 +444,9 @@ Conceptually:
 
 ---
 
-# Inspect the User Configuration
+## Inspect the User Configuration
 
-## Terminal A — SQL_LAB
+### Terminal A — SQL_LAB
 
 Execute:
 
@@ -448,7 +468,7 @@ SQL_LAB         FREEPDB1_DATA        TEMP
 
 ---
 
-## Terminal B — SYS
+### Terminal B — SYS
 
 Execute:
 
@@ -476,7 +496,7 @@ The administrator view contains additional information such as the account statu
 
 ---
 
-# Tablespaces
+## Tablespaces
 
 A tablespace is a logical storage unit used by Oracle Database.
 
@@ -510,7 +530,7 @@ This defines the default permanent tablespace for the user.
 
 ---
 
-# Temporary Tablespace
+## Temporary Tablespace
 
 `SQL_LAB` was also created with:
 
@@ -532,7 +552,7 @@ TEMP
 
 ---
 
-# Tablespace Quota
+## Tablespace Quota
 
 A tablespace assignment and a tablespace quota are different concepts.
 
@@ -543,16 +563,16 @@ A quota controls how much space the user is allowed to allocate in that tablespa
 In Lesson 02, you specified:
 
 ```sql
-QUOTA UNLIMITED ON FREEPDB1_DATA
+QUOTA 50M ON FREEPDB1_DATA
 ```
 
 This allows `SQL_LAB` to allocate space in the learning tablespace without a user-specific quota limit.
 
 ---
 
-# Inspect the Tablespace Quota
+## Inspect the Tablespace Quota
 
-## Terminal A — SQL_LAB
+### Terminal A — SQL_LAB
 
 Execute:
 
@@ -569,12 +589,12 @@ Verified result:
 ```text
 TABLESPACE_NAME      BYTES   MAX_BYTES
 -------------------- ------- ---------
-FREEPDB1_DATA        0       -1
+FREEPDB1_DATA        0        52428800
 ```
 
 ---
 
-## Terminal B — SYS
+### Terminal B — SYS
 
 Execute:
 
@@ -593,22 +613,22 @@ Verified result:
 ```text
 TABLESPACE_NAME   USERNAME   BYTES   MAX_BYTES
 ----------------- ---------- ------- ---------
-FREEPDB1_DATA     SQL_LAB    0       -1
+FREEPDB1_DATA     SQL_LAB    0        52428800
 ```
 
 The value:
 
 ```text
-MAX_BYTES = -1
+MAX_BYTES =  52428800
 ```
 
-represents the unlimited quota configured for `SQL_LAB`.
+represents the 50 MB quota configured for `SQL_LAB`.
 
 At the time of this verification, `BYTES` is `0`, meaning no quota-accounted space is currently allocated to the user in the tablespace.
 
 ---
 
-# System Privileges
+## System Privileges
 
 System privileges define database-level operations that a user is allowed to perform.
 
@@ -623,9 +643,9 @@ CREATE VIEW
 
 ---
 
-# Inspect System Privileges
+## Inspect System Privileges
 
-## Terminal A — SQL_LAB
+### Terminal A — SQL_LAB
 
 Execute:
 
@@ -647,7 +667,7 @@ CREATE VIEW
 
 ---
 
-## Terminal B — SYS
+### Terminal B — SYS
 
 Execute:
 
@@ -663,7 +683,7 @@ The result should contain the same four privileges.
 
 ---
 
-# What Do These Privileges Mean?
+## What Do These Privileges Mean?
 
 | Privilege | Purpose |
 |-----------|---------|
@@ -678,7 +698,7 @@ This follows the SQL-Engineering-Lab approach of granting only the privileges cu
 
 ---
 
-# Roles
+## Roles
 
 A role is a named collection of privileges.
 
@@ -700,9 +720,9 @@ At this point, `SQL_LAB` does not have any directly granted roles.
 
 ---
 
-# Inspect Roles
+## Inspect Roles
 
-## Terminal A — SQL_LAB
+### Terminal A — SQL_LAB
 
 Execute:
 
@@ -721,7 +741,7 @@ no rows selected
 
 ---
 
-## Terminal B — SYS
+### Terminal B — SYS
 
 Execute:
 
@@ -737,7 +757,7 @@ The administrator perspective also confirms that no roles are currently granted 
 
 ---
 
-# Object Privileges
+## Object Privileges
 
 System privileges and object privileges are different.
 
@@ -772,11 +792,11 @@ Object privileges will become more important later when SQL-Engineering-Lab intr
 
 ---
 
-# Inspect Schema Objects
+## Inspect Schema Objects
 
 Oracle also provides data dictionary views for inspecting database objects.
 
-## Terminal A — SQL_LAB
+### Terminal A — SQL_LAB
 
 Execute:
 
@@ -792,7 +812,7 @@ This shows objects owned by the current `SQL_LAB` schema.
 
 ---
 
-## Terminal B — SYS
+### Terminal B — SYS
 
 Execute:
 
@@ -811,16 +831,16 @@ Again, both queries examine the same schema from different perspectives.
 
 ---
 
-# Understanding the Lesson 02 CREATE USER Statement
+## Understanding the Lesson 02 CREATE USER Statement
 
 We can now return to the statement used in Lesson 02.
 
 ```sql
 CREATE USER SQL_LAB
-IDENTIFIED BY sql_lab
+NO AUTHENTICATION
 DEFAULT TABLESPACE FREEPDB1_DATA
 TEMPORARY TABLESPACE TEMP
-QUOTA UNLIMITED ON FREEPDB1_DATA;
+QUOTA 50M ON FREEPDB1_DATA;
 ```
 
 Each clause now has a clear purpose.
@@ -828,10 +848,10 @@ Each clause now has a clear purpose.
 | Definition | Meaning |
 |------------|---------|
 | `CREATE USER SQL_LAB` | Create the database user |
-| `IDENTIFIED BY ...` | Define authentication credentials |
+| `NO AUTHENTICATION` | Create a schema without a login until the DBA enables authentication |
 | `DEFAULT TABLESPACE FREEPDB1_DATA` | Define the default permanent tablespace |
 | `TEMPORARY TABLESPACE TEMP` | Define the temporary tablespace |
-| `QUOTA UNLIMITED ON FREEPDB1_DATA` | Allow space allocation in the learning tablespace |
+| `QUOTA 50M ON FREEPDB1_DATA` | Allow space allocation in the learning tablespace |
 
 Then:
 
@@ -854,7 +874,7 @@ FREEPDB1
 ├── Tablespaces
 │      │
 │      ├── FREEPDB1_DATA
-│      │      └── SQL_LAB quota: UNLIMITED
+│      │      └── SQL_LAB quota: 50M
 │      │
 │      └── TEMP
 │
@@ -876,7 +896,7 @@ FREEPDB1
 
 ---
 
-# When a Query Fails
+## When a Query Fails
 
 During database work, a query may fail even when the SQL itself appears correct.
 
@@ -916,7 +936,7 @@ This simple troubleshooting pattern is useful throughout Oracle database enginee
 
 ---
 
-# Recommended Working Pattern
+## Recommended Working Pattern
 
 When investigating an Oracle environment, use the following sequence.
 
@@ -945,7 +965,7 @@ For this lesson, keeping both terminals open makes this process much easier.
 
 ---
 
-# Exercises
+## Exercises
 
 Complete the following exercises using both SQL*Plus terminals.
 
@@ -967,7 +987,7 @@ Complete the following exercises using both SQL*Plus terminals.
 
 ---
 
-# Engineering Notes
+## Engineering Notes
 
 Oracle troubleshooting often depends on context.
 
@@ -1017,7 +1037,7 @@ Comparing both perspectives helps turn Oracle's security and metadata model into
 
 ---
 
-# Summary
+## Summary
 
 In this lesson, you learned:
 
@@ -1028,7 +1048,7 @@ In this lesson, you learned:
 - `FREEPDB1_DATA` is the default permanent tablespace for `SQL_LAB`.
 - `TEMP` is the temporary tablespace for `SQL_LAB`.
 - Tablespace quotas control space allocation.
-- `SQL_LAB` has an unlimited quota on `FREEPDB1_DATA`.
+- `SQL_LAB` has a 50 MB quota on `FREEPDB1_DATA`.
 - System privileges define database operations a user can perform.
 - Object privileges control access to specific objects.
 - Roles group privileges.
@@ -1041,8 +1061,12 @@ You can now explain the Oracle environment created in Lesson 02 instead of simpl
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 **Lesson 05 — Creating Your First Database Objects**
 
 In the next lesson, you will use the `SQL_LAB` schema to create database objects and observe how users, schemas, tablespaces, privileges, and storage work together in practice.
+
+---
+
+[← 前の課題](../lesson03_sql_clients/course01_lesson03.md) · [Course 01 一覧](../course01_README.md) · [次の課題 →](../lesson05_first_database_objects/course01_lesson05.md)

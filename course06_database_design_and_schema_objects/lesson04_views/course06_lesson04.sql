@@ -1,3 +1,18 @@
+-- Lab: course06_lesson04 | WRITE | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
 -- Course 06 / Lesson 04: Views
 -- Oracle Database 23ai Free | SQL_LAB | FREEPDB1
 -- First-run only. Use course06_lesson04_cleanup.sql before a rerun.
@@ -8,7 +23,6 @@ SET SERVEROUTPUT ON
 SET LINESIZE 180
 SET PAGESIZE 100
 SET TRIMSPOOL ON
-WHENEVER SQLERROR EXIT SQL.SQLCODE
 
 PROMPT === Query 00: Verify session ===
 SELECT USER AS connected_user, SYS_CONTEXT('USERENV', 'CON_NAME') AS container_name FROM dual;
@@ -141,3 +155,6 @@ UNION ALL
 SELECT 'BOOKS', COUNT(*) FROM c06l04_books;
 SELECT book_id, title, category_id, price, stock FROM c06l04_books ORDER BY book_id;
 PROMPT === Lesson 04 complete: objects retained for inspection ===
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

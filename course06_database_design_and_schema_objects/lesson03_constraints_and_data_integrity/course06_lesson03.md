@@ -1,4 +1,24 @@
-# Course 06 — Lesson 03: Constraints and Data Integrity
+# Course 06 · Lesson 03 — Constraints and Data Integrity
+
+[← 前の課題](../lesson02_database_normalization/course06_lesson02.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson04_views/course06_lesson04.md)
+
+## 不正な入力を防ぐ
+
+主キーと結合を復習します。Lesson 02 以降は専用の表を作るため、空き容量と権限を確認します。
+
+**予想してみよう**　重複、未入力、存在しない親をどう区別しますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+一度に1条件だけ壊します。主キーや一意制約、NOT NULL、外部キーのどれが働いたかを記録します。
+
+</details>
+
+**実行範囲**　専用オブジェクト作成・確定あり。削除は別途判断。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [任意の削除用SQL](course06_lesson03_cleanup.sql) · [演習SQL](course06_lesson03.sql)
+
 
 > **Define valid data once. Let the database enforce the rules.**
 
@@ -173,3 +193,7 @@ This lesson is complete when:
 ---
 
 **Learn by executing. Verify what happens. Understand why it works.**
+
+---
+
+[← 前の課題](../lesson02_database_normalization/course06_lesson02.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson04_views/course06_lesson04.md)

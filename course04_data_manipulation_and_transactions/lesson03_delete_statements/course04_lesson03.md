@@ -1,4 +1,30 @@
-# Lesson 03 — DELETE Statements
+# Course 04 · Lesson 03 — DELETE Statements
+
+[← 前の課題](../lesson02_update_statements/course04_lesson02.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson04_merge_and_upsert/course04_lesson04.md)
+
+## 削除範囲を説明する
+
+Course 03 の Lesson 04 まで準備した練習用データと、新しい専用セッションが必要です。
+
+**予想してみよう**　削除後に対象が0件なら、検証は十分でしょうか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+対象外まで消えた可能性があります。残す ID の存在と取り消し後の状態も確かめます。
+
+</details>
+
+**実行範囲**　データ変更あり。取り消しまで確認。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course04_lesson03.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course04_data_manipulation_and_transactions/lesson03_delete_statements/logs'
+```
+
 
 ## Overview
 
@@ -126,7 +152,7 @@ From the repository root, create the log directory:
 
 ```powershell
 New-Item -ItemType Directory -Force course04_data_manipulation_and_transactions/lesson03_delete_statements/logs | Out-Null
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 In SQL*Plus:
@@ -149,3 +175,7 @@ The output log is `course04_data_manipulation_and_transactions/lesson03_delete_s
 - No `COMMIT` issued.
 
 **Next:** Lesson 04 — MERGE and Upsert.
+
+---
+
+[← 前の課題](../lesson02_update_statements/course04_lesson02.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson04_merge_and_upsert/course04_lesson04.md)

@@ -1,4 +1,24 @@
-# Lesson 04 — Expressions and NULL
+# Course 02 · Lesson 04 — Expressions and NULL
+
+[← 前の課題](../lesson03_sorting_results/course02_lesson03.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson05_sql_functions/course02_lesson05.md)
+
+## 未入力を判別する
+
+Lesson 01 は Course 01 の learning_topics、以降は books を使います。
+
+**予想してみよう**　副題がない本を探すとき、なぜ = NULL では見つかりませんか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+NULL は値が不明なので等号では判定できません。IS NULL は8件、IS NOT NULL は7件で、計15件になるか調べます。
+
+</details>
+
+**実行範囲**　初回準備で列追加・更新・確定。演習は参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [表を変更せずに復習](../../docs/course02_replay.md) · [初回準備SQL](course02_lesson04_setup.sql) · [演習SQL](course02_lesson04.sql)
+
 
 > Learn how to calculate new values and represent missing information in SQL.
 
@@ -46,7 +66,7 @@ Understanding `NULL` is therefore essential for writing correct SQL.
 
 ---
 
-# 1. Learning Objectives
+## 1. Learning Objectives
 
 By the end of this lesson, you will be able to:
 
@@ -63,7 +83,7 @@ By the end of this lesson, you will be able to:
 
 ---
 
-# 2. Continuing the Book Store Database
+## 2. Continuing the Book Store Database
 
 This lesson continues directly from Lesson 03.
 
@@ -106,7 +126,7 @@ Those missing values will be represented by `NULL`.
 
 ---
 
-# 3. Recommended Setup
+## 3. Recommended Setup
 
 Connect to:
 
@@ -153,7 +173,7 @@ Then run:
 
 ---
 
-# 4. What Is an Expression?
+## 4. What Is an Expression?
 
 An expression produces a value.
 
@@ -194,7 +214,7 @@ The database can calculate values while retrieving data.
 
 ---
 
-# 5. Arithmetic Expressions
+## 5. Arithmetic Expressions
 
 Common arithmetic operators include:
 
@@ -232,7 +252,7 @@ The second expression answers a useful bookstore question:
 
 ---
 
-# 6. Expressions Do Not Modify Stored Data
+## 6. Expressions Do Not Modify Stored Data
 
 Consider:
 
@@ -266,7 +286,7 @@ Data modification will be explored separately in later lessons.
 
 ---
 
-# 7. Aliases for Calculated Values
+## 7. Aliases for Calculated Values
 
 Calculated expressions should usually have meaningful names.
 
@@ -298,7 +318,7 @@ Aliases help communicate what a calculated value means.
 
 ---
 
-# 8. Character Concatenation
+## 8. Character Concatenation
 
 Expressions are not limited to numbers.
 
@@ -342,7 +362,7 @@ SQL Fundamentals (2022)
 
 ---
 
-# 9. What Is NULL?
+## 9. What Is NULL?
 
 `NULL` represents the absence of a value.
 
@@ -380,7 +400,7 @@ Think of `NULL` as:
 
 ---
 
-# 10. Finding NULL Values
+## 10. Finding NULL Values
 
 A normal equality comparison is not used to test for `NULL`.
 
@@ -411,7 +431,7 @@ This returns books that do not currently have a subtitle.
 
 ---
 
-# 11. Finding Non-NULL Values
+## 11. Finding Non-NULL Values
 
 Use:
 
@@ -442,7 +462,7 @@ IS NOT NULL
 
 ---
 
-# 12. Why Does `= NULL` Not Work?
+## 12. Why Does `= NULL` Not Work?
 
 SQL uses special logic for missing information.
 
@@ -477,7 +497,7 @@ This is one of the most important rules when working with nullable data.
 
 ---
 
-# 13. NULL in Arithmetic Expressions
+## 13. NULL in Arithmetic Expressions
 
 Suppose a calculation contains a missing value.
 
@@ -507,7 +527,7 @@ numeric columns.
 
 ---
 
-# 14. NULL and Character Concatenation in Oracle
+## 14. NULL and Character Concatenation in Oracle
 
 Oracle has some database-specific behavior around character values and `NULL`.
 
@@ -532,7 +552,7 @@ explicit.
 
 ---
 
-# 15. Combining Previous Lessons
+## 15. Combining Previous Lessons
 
 We can now combine everything learned so far.
 
@@ -586,7 +606,7 @@ ORDER BY
 
 ---
 
-# 16. Expressions as Business Logic
+## 16. Expressions as Business Logic
 
 Expressions become more useful when they represent something meaningful.
 
@@ -612,9 +632,9 @@ It should express the meaning of the business requirement clearly.
 
 ---
 
-# 17. Exercises
+## 17. Exercises
 
-## Exercise 1
+### Exercise 1
 
 Display:
 
@@ -632,7 +652,7 @@ PRICE × 1.10
 
 ---
 
-## Exercise 2
+### Exercise 2
 
 Calculate the inventory value of every book.
 
@@ -650,13 +670,13 @@ INVENTORY_VALUE
 
 ---
 
-## Exercise 3
+### Exercise 3
 
 Display the books with the highest inventory value first.
 
 ---
 
-## Exercise 4
+### Exercise 4
 
 Create a display value in this format:
 
@@ -668,19 +688,19 @@ using concatenation.
 
 ---
 
-## Exercise 5
+### Exercise 5
 
 Find all books that do not have a subtitle.
 
 ---
 
-## Exercise 6
+### Exercise 6
 
 Find all books that have a subtitle.
 
 ---
 
-## Exercise 7
+### Exercise 7
 
 Try:
 
@@ -698,7 +718,7 @@ Explain why the results are different.
 
 ---
 
-## Exercise 8
+### Exercise 8
 
 Find books that:
 
@@ -709,7 +729,7 @@ Calculate their inventory value and display the highest value first.
 
 ---
 
-## Exercise 9
+### Exercise 9
 
 Find books without a subtitle that are currently in stock.
 
@@ -725,7 +745,7 @@ STOCK
 
 ---
 
-## Exercise 10 — Business Question
+### Exercise 10 — Business Question
 
 The bookstore wants to identify books that may need subtitle information added
 to the catalog.
@@ -742,9 +762,9 @@ Translate the requirement into one SQL query.
 
 ---
 
-# 18. Engineering Notes
+## 18. Engineering Notes
 
-## NULL is not zero
+### NULL is not zero
 
 These values have different meanings:
 
@@ -770,7 +790,7 @@ Do not treat them as equivalent.
 
 ---
 
-## NULL is not the text `'NULL'`
+### NULL is not the text `'NULL'`
 
 This:
 
@@ -796,7 +816,7 @@ They are completely different conditions.
 
 ---
 
-## Give expressions meaningful aliases
+### Give expressions meaningful aliases
 
 Prefer:
 
@@ -810,7 +830,7 @@ The alias communicates why the expression exists.
 
 ---
 
-## Keep calculations close to their meaning
+### Keep calculations close to their meaning
 
 When reading:
 
@@ -834,7 +854,7 @@ Readable SQL communicates intent.
 
 ---
 
-# 19. Lesson Summary
+## 19. Lesson Summary
 
 In this lesson, the `BOOKS` table evolved from:
 
@@ -896,7 +916,7 @@ ORDER BY
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Continue to:
 
@@ -908,3 +928,7 @@ The next lesson will build directly on the expressions introduced here.
 
 We will use SQL functions to transform values and handle data more
 effectively, including more practical ways to work with `NULL`.
+
+---
+
+[← 前の課題](../lesson03_sorting_results/course02_lesson03.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson05_sql_functions/course02_lesson05.md)

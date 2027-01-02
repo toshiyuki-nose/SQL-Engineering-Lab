@@ -1,4 +1,30 @@
-# Lesson 04 - OUTER JOIN
+# Course 03 · Lesson 04 — OUTER JOIN
+
+[← 前の課題](../lesson03_inner_join/course03_lesson03.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson05_multiple_table_joins/course03_lesson05.md)
+
+## 該当なしを残す
+
+Course 02 の副題追加済み15冊を使います。Lesson 02 で表の構造が変わります。
+
+**予想してみよう**　取扱書籍のないカテゴリも報告するには、何を左側に置きますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+categories を左に残します。ID 60 の行は存在しても COUNT(b.book_id) は0です。COUNT(*) と比べましょう。
+
+</details>
+
+**実行範囲**　初回準備でデータを追加・確定。演習は参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [初回準備SQL](course03_lesson04_setup.sql) · [演習SQL](course03_lesson04.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course03_multiple_tables_and_relationships/lesson04_outer_join/logs'
+```
+
 
 ## Overview
 
@@ -31,7 +57,7 @@ To preserve them, we use an `OUTER JOIN`.
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you should be able to:
 
@@ -47,7 +73,7 @@ After completing this lesson, you should be able to:
 
 ---
 
-# 1. INNER JOIN Review
+## 1. INNER JOIN Review
 
 The basic `INNER JOIN` syntax is:
 
@@ -85,7 +111,7 @@ But not always.
 
 ---
 
-# 2. Why OUTER JOIN?
+## 2. Why OUTER JOIN?
 
 Suppose the business question is:
 
@@ -107,7 +133,7 @@ This is a typical use case for `LEFT OUTER JOIN`.
 
 ---
 
-# 3. Lesson 04 Sample Data
+## 3. Lesson 04 Sample Data
 
 The existing database already contains:
 
@@ -154,7 +180,7 @@ These rows make the behavior of OUTER JOIN visible.
 
 ---
 
-# 4. LEFT OUTER JOIN
+## 4. LEFT OUTER JOIN
 
 Basic syntax:
 
@@ -207,7 +233,7 @@ Reference       NULL
 
 ---
 
-# 5. LEFT JOIN
+## 5. LEFT JOIN
 
 The keyword `OUTER` is optional.
 
@@ -229,7 +255,7 @@ In practical SQL, `LEFT JOIN` is commonly used because it is shorter.
 
 ---
 
-# 6. Finding Unmatched Rows
+## 6. Finding Unmatched Rows
 
 One of the most useful OUTER JOIN patterns is finding rows that do not have related data.
 
@@ -265,7 +291,7 @@ This pattern is frequently used for data-quality checks and operational queries.
 
 ---
 
-# 7. RIGHT OUTER JOIN
+## 7. RIGHT OUTER JOIN
 
 `RIGHT OUTER JOIN` preserves every row from the right table.
 
@@ -300,11 +326,11 @@ The difference is the direction in which the query is written.
 
 ---
 
-# 8. LEFT JOIN vs RIGHT JOIN
+## 8. LEFT JOIN vs RIGHT JOIN
 
 These queries are logically equivalent for this relationship.
 
-## LEFT JOIN
+### LEFT JOIN
 
 ```sql
 FROM categories c
@@ -312,7 +338,7 @@ LEFT JOIN books b
     ON c.category_id = b.category_id
 ```
 
-## RIGHT JOIN
+### RIGHT JOIN
 
 ```sql
 FROM books b
@@ -336,7 +362,7 @@ The important question is:
 
 ---
 
-# 9. FULL OUTER JOIN
+## 9. FULL OUTER JOIN
 
 `FULL OUTER JOIN` preserves unmatched rows from both sides.
 
@@ -371,7 +397,7 @@ Even so, `FULL OUTER JOIN` is important to understand because other database des
 
 ---
 
-# 10. OUTER JOIN and Authors
+## 10. OUTER JOIN and Authors
 
 The same concept can be applied to authors.
 
@@ -420,7 +446,7 @@ will appear.
 
 ---
 
-# 11. Finding Authors without Books
+## 11. Finding Authors without Books
 
 We can combine `LEFT JOIN` and `IS NULL`.
 
@@ -442,7 +468,7 @@ This pattern is highly practical.
 
 ---
 
-# 12. OUTER JOIN with Three Tables
+## 12. OUTER JOIN with Three Tables
 
 We can continue the relationship:
 
@@ -474,7 +500,7 @@ Because the JOIN chain starts from `AUTHORS` and uses `LEFT JOIN`, authors witho
 
 ---
 
-# 13. OUTER JOIN with Aggregation
+## 13. OUTER JOIN with Aggregation
 
 Suppose we want to count books in every category.
 
@@ -530,7 +556,7 @@ This distinction is extremely important when combining OUTER JOIN with aggregati
 
 ---
 
-# 14. COUNT(*) vs COUNT(column)
+## 14. COUNT(*) vs COUNT(column)
 
 Remember:
 
@@ -561,7 +587,7 @@ Lesson 04 demonstrates this difference directly.
 
 ---
 
-# 15. INNER JOIN vs LEFT JOIN
+## 15. INNER JOIN vs LEFT JOIN
 
 Consider the question:
 
@@ -587,7 +613,7 @@ The choice depends on the business requirement.
 
 ---
 
-# 16. Practical Questions
+## 16. Practical Questions
 
 OUTER JOIN is useful for questions such as:
 
@@ -609,7 +635,7 @@ These are common operational, analytical, and data-quality questions.
 
 ---
 
-# 17. JOIN Selection
+## 17. JOIN Selection
 
 A useful mental model is:
 
@@ -637,7 +663,7 @@ That question usually tells you which JOIN to use.
 
 ---
 
-# 18. Execution Log
+## 18. Execution Log
 
 This lesson follows the SQL-Engineering-Lab logging standard.
 
@@ -671,7 +697,7 @@ The `logs` directory is excluded from Git using `.gitignore`.
 
 ---
 
-# 19. Summary
+## 19. Summary
 
 In this lesson, you learned:
 
@@ -698,7 +724,7 @@ OUTER JOIN
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Lesson 05:
 
@@ -707,3 +733,7 @@ Self Join
 ```
 
 In the next lesson, we will learn how a table can be joined to itself.
+
+---
+
+[← 前の課題](../lesson03_inner_join/course03_lesson03.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson05_multiple_table_joins/course03_lesson05.md)

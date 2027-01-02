@@ -1,4 +1,30 @@
-# Lesson 05 - Multiple Table Joins
+# Course 03 · Lesson 05 — Multiple Table Joins
+
+[← 前の課題](../lesson04_outer_join/course03_lesson04.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson06_subqueries/course03_lesson06.md)
+
+## 複数表の重複を追う
+
+Course 02 の副題追加済み15冊を使います。Lesson 02 で表の構造が変わります。
+
+**予想してみよう**　著者別の一覧から在庫を単純に合計すると何が起きますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+共著の本が繰り返されます。書籍単位と書籍・著者単位の件数を比べ、在庫をどの段階で集計するか決めます。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course03_lesson05.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course03_multiple_tables_and_relationships/lesson05_multiple_table_joins/logs'
+```
+
 
 ## Overview
 
@@ -41,7 +67,7 @@ This lesson focuses on building and understanding queries that join several rela
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you should be able to:
 
@@ -61,7 +87,7 @@ After completing this lesson, you should be able to:
 
 ---
 
-# 1. Current Relational Model
+## 1. Current Relational Model
 
 The Book Store Database currently contains four related tables.
 
@@ -117,7 +143,7 @@ A query can follow this path to reconstruct information distributed across the d
 
 ---
 
-# 2. Thinking in JOIN Paths
+## 2. Thinking in JOIN Paths
 
 Before writing a multi-table query, identify:
 
@@ -170,7 +196,7 @@ This is an important relational database concept:
 
 ---
 
-# 3. Start with Two Tables
+## 3. Start with Two Tables
 
 A good way to build a complex JOIN is incrementally.
 
@@ -198,7 +224,7 @@ Once this works, add the next relationship.
 
 ---
 
-# 4. Add the Junction Table
+## 4. Add the Junction Table
 
 To reach authors, first join `BOOK_AUTHORS`.
 
@@ -229,7 +255,7 @@ The `AUTHOR_ID` tells us which author is associated with each book.
 
 ---
 
-# 5. Add AUTHORS
+## 5. Add AUTHORS
 
 The final relationship is:
 
@@ -260,7 +286,7 @@ Now one result can contain information originating from four tables.
 
 ---
 
-# 6. Why Table Aliases Matter
+## 6. Why Table Aliases Matter
 
 Without aliases, a four-table JOIN becomes difficult to read.
 
@@ -309,7 +335,7 @@ For multi-table queries, consistent aliases are especially useful.
 
 ---
 
-# 7. Result Rows Follow Relationships
+## 7. Result Rows Follow Relationships
 
 A JOIN does not necessarily return one row per book.
 
@@ -347,7 +373,7 @@ It represents two different relationships.
 
 ---
 
-# 8. Row Multiplication
+## 8. Row Multiplication
 
 This behavior is important when joining one-to-many relationships.
 
@@ -397,7 +423,7 @@ Understanding it is essential before performing aggregation.
 
 ---
 
-# 9. COUNT(*) after Multiple Joins
+## 9. COUNT(*) after Multiple Joins
 
 Suppose we execute:
 
@@ -421,7 +447,7 @@ If one book has two authors, that book contributes two result rows.
 
 ---
 
-# 10. COUNT(DISTINCT ...)
+## 10. COUNT(DISTINCT ...)
 
 To count unique books after a many-to-many JOIN, we can use:
 
@@ -454,7 +480,7 @@ The distinction is important.
 
 ---
 
-# 11. Multi-Table JOIN with WHERE
+## 11. Multi-Table JOIN with WHERE
 
 After the tables are connected, normal filtering rules still apply.
 
@@ -485,7 +511,7 @@ The `WHERE` clause filters the resulting data.
 
 ---
 
-# 12. Multi-Table JOIN with ORDER BY
+## 12. Multi-Table JOIN with ORDER BY
 
 The result can also be sorted using columns from different tables.
 
@@ -506,7 +532,7 @@ Category
 
 ---
 
-# 13. Combining INNER JOIN and LEFT JOIN
+## 13. Combining INNER JOIN and LEFT JOIN
 
 Not every JOIN in a query needs to use the same JOIN type.
 
@@ -553,7 +579,7 @@ Because the JOIN chain preserves `CATEGORIES`, the empty `Reference` category re
 
 ---
 
-# 14. Why JOIN Type Propagation Matters
+## 14. Why JOIN Type Propagation Matters
 
 Consider:
 
@@ -593,7 +619,7 @@ This is an important concept in multi-table OUTER JOIN queries.
 
 ---
 
-# 15. Aggregating Multiple Tables
+## 15. Aggregating Multiple Tables
 
 We can count books by category while preserving empty categories.
 
@@ -635,7 +661,7 @@ Without `DISTINCT`, the same book could be counted multiple times after joining 
 
 ---
 
-# 16. Counting Authors by Category
+## 16. Counting Authors by Category
 
 Multiple joins allow us to answer more complex questions.
 
@@ -662,7 +688,7 @@ This query crosses four tables.
 
 ---
 
-# 17. Aggregate Business Information
+## 17. Aggregate Business Information
 
 We can combine several aggregate functions.
 
@@ -702,7 +728,7 @@ This is why understanding the grain of a query is important.
 
 ---
 
-# 18. Query Grain
+## 18. Query Grain
 
 The grain describes:
 
@@ -729,7 +755,7 @@ This question helps prevent incorrect totals.
 
 ---
 
-# 19. Build Complex Queries Incrementally
+## 19. Build Complex Queries Incrementally
 
 When writing a large JOIN, avoid writing everything at once.
 
@@ -771,7 +797,7 @@ This makes debugging much easier.
 
 ---
 
-# 20. Practical Query
+## 20. Practical Query
 
 Suppose the requirement is:
 
@@ -818,7 +844,7 @@ This combines concepts from both Course 02 and Course 03.
 
 ---
 
-# 21. Practical Reporting Query
+## 21. Practical Reporting Query
 
 Another requirement:
 
@@ -854,9 +880,9 @@ AUTHOR_COUNT = 0
 
 ---
 
-# 22. Common Mistakes
+## 22. Common Mistakes
 
-## Mistake 1 - Missing JOIN Condition
+### Mistake 1 - Missing JOIN Condition
 
 Incorrect:
 
@@ -875,7 +901,7 @@ ON b.category_id = c.category_id
 
 ---
 
-## Mistake 2 - Joining the Wrong Columns
+### Mistake 2 - Joining the Wrong Columns
 
 Incorrect relationship:
 
@@ -893,7 +919,7 @@ Always follow the actual PK/FK relationship.
 
 ---
 
-## Mistake 3 - Forgetting the Junction Table
+### Mistake 3 - Forgetting the Junction Table
 
 `BOOKS` and `AUTHORS` do not have a direct relationship.
 
@@ -915,7 +941,7 @@ AUTHORS
 
 ---
 
-## Mistake 4 - Assuming One Result Row Equals One Book
+### Mistake 4 - Assuming One Result Row Equals One Book
 
 After joining `BOOK_AUTHORS`, one book may produce multiple rows.
 
@@ -923,7 +949,7 @@ Always understand the grain of the result.
 
 ---
 
-## Mistake 5 - Using COUNT(*) without Understanding the JOIN
+### Mistake 5 - Using COUNT(*) without Understanding the JOIN
 
 After multiple joins:
 
@@ -943,7 +969,7 @@ Use the column and aggregation that match the business question.
 
 ---
 
-# 23. Execution Log
+## 23. Execution Log
 
 This lesson follows the SQL-Engineering-Lab logging standard.
 
@@ -973,7 +999,7 @@ The `logs` directory is excluded from Git.
 
 ---
 
-# 24. Summary
+## 24. Summary
 
 In this lesson, you learned:
 
@@ -1006,7 +1032,7 @@ Begin by asking:
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Lesson 06:
 
@@ -1015,3 +1041,7 @@ Subqueries
 ```
 
 In the next lesson, we will learn how the result of one query can be used by another query.
+
+---
+
+[← 前の課題](../lesson04_outer_join/course03_lesson04.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson06_subqueries/course03_lesson06.md)

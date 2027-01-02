@@ -1,4 +1,30 @@
-# Course 05 — Lesson 06: Query Refactoring
+# Course 05 · Lesson 06 — Query Refactoring
+
+[← 前の課題](../lesson05_advanced_window_functions/course05_lesson05.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../../course06_database_design_and_schema_objects/lesson01_relational_database_design/course06_lesson01.md)
+
+## 書き換えの結果を検証する
+
+Course 03 の結合と Course 02 の集計を先に確認します。
+
+**予想してみよう**　改善前後の件数が同じなら、結果は同じでしょうか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+両方向の MINUS で値の差を、列ごとの組で GROUP BY して重複数の差を調べます。表示順は別に確認します。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course05_lesson06.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course05_advanced_sql_queries/lesson06_query_refactoring/logs'
+```
+
 
 ## Learning objectives
 
@@ -59,3 +85,7 @@ The `BOOKS` table permits nullable values in some columns. Comparisons use set o
 ## Next milestone
 
 After reviewing the SQL*Plus log, Course 05 — Advanced SQL Queries will be complete. Then review the course README and the overall learning roadmap before starting the next course.
+
+---
+
+[← 前の課題](../lesson05_advanced_window_functions/course05_lesson05.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../../course06_database_design_and_schema_objects/lesson01_relational_database_design/course06_lesson01.md)

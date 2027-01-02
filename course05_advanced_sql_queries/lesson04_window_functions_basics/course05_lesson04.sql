@@ -1,3 +1,9 @@
+-- Lab: course05_lesson04 | READ | SQL*Plus from repository root
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
 -- Course 05 - Lesson 04: Window Functions Basics
 -- Oracle Database Free / SQL*Plus
 -- Read-only lesson. No permanent objects or data are changed.
@@ -17,9 +23,8 @@ COLUMN PUBLISHED_YEAR FORMAT 9999
 COLUMN STOCK FORMAT 999999
 
 
-WHENEVER SQLERROR EXIT SQL.SQLCODE
 
-SPOOL course05_advanced_sql_queries/lesson04_window_functions_basics/logs/lesson04.log
+SPOOL course05_advanced_sql_queries/lesson04_window_functions_basics/logs/lesson04.log CREATE
 
 PROMPT ======================================================
 PROMPT Course 05 - Lesson 04: Window Functions Basics
@@ -171,3 +176,6 @@ END;
 
 PROMPT Lesson 04 completed. All statements were read-only.
 SPOOL OFF
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

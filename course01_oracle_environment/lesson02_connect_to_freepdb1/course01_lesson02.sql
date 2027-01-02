@@ -1,3 +1,19 @@
+-- Lab: course01_lesson02 | DBA SETUP | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+SET DEFINE ON
+SET VERIFY OFF
+ACCEPT lab_confirm NUMBER DEFAULT 0 PROMPT 'Permanent change. Type 1 only after checking targets and backup (default 0): '
+BEGIN
+    IF &lab_confirm <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20091, 'Cancelled before changes.');
+    END IF;
+END;
+/
+UNDEFINE lab_confirm
 /*
 ==============================================================================
 SQL-Engineering-Lab
@@ -22,7 +38,7 @@ Execute as:
 
 After this script completes, reconnect as SQL_LAB:
 
-    sqlplus sql_lab/sql_lab@localhost:1521/FREEPDB1
+    sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 
 ==============================================================================
 */
@@ -35,7 +51,7 @@ PROMPT Preparing the Learning Environment
 PROMPT ============================================================
 PROMPT
 
-SET ECHO ON
+SET ECHO OFF
 SET FEEDBACK ON
 
 -------------------------------------------------------------------------------
@@ -75,11 +91,22 @@ PROMPT
 PROMPT Creating SQL_LAB...
 PROMPT
 
+DECLARE
+    n NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO n FROM dba_tablespaces
+    WHERE (tablespace_name = 'FREEPDB1_DATA' AND contents = 'PERMANENT' AND status = 'ONLINE')
+       OR (tablespace_name = 'TEMP' AND contents = 'TEMPORARY' AND status = 'ONLINE');
+    IF SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1' OR n <> 2 THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Check the PDB and tablespaces with your DBA.');
+    END IF;
+END;
+/
 CREATE USER SQL_LAB
-IDENTIFIED BY sql_lab
+NO AUTHENTICATION
 DEFAULT TABLESPACE FREEPDB1_DATA
 TEMPORARY TABLESPACE TEMP
-QUOTA UNLIMITED ON FREEPDB1_DATA;
+QUOTA 50M ON FREEPDB1_DATA;
 
 -------------------------------------------------------------------------------
 -- Step 4
@@ -162,9 +189,10 @@ PROMPT
 PROMPT ============================================================
 PROMPT SQL_LAB has been created successfully.
 PROMPT
+PROMPT Before reconnecting, the DBA must run PASSWORD SQL_LAB interactively in this PDB.
 PROMPT Reconnect using:
 PROMPT
-PROMPT sqlplus sql_lab/sql_lab@localhost:1521/FREEPDB1
+PROMPT sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 PROMPT
 PROMPT
 PROMPT After reconnecting, verify the environment with:
@@ -189,3 +217,6 @@ PROMPT   DB_NAME        = FREEPDB1
 PROMPT   SERVICE_NAME   = freepdb1
 PROMPT
 PROMPT ============================================================
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

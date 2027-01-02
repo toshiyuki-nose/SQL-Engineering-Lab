@@ -1,4 +1,30 @@
-# Course 05 — Lesson 05: Advanced Window Functions
+# Course 05 · Lesson 05 — Advanced Window Functions
+
+[← 前の課題](../lesson04_window_functions_basics/course05_lesson04.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson06_query_refactoring/course05_lesson06.md)
+
+## 前の行と比べる
+
+Course 03 の結合と Course 02 の集計を先に確認します。
+
+**予想してみよう**　カテゴリが変わった直後の本に、前のカテゴリの値が必要ですか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+カテゴリ内の比較なら PARTITION BY で区切ります。LAG の先頭値と、同値の順を決めるキーを確認します。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course05_lesson05.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course05_advanced_sql_queries/lesson05_advanced_window_functions/logs'
+```
+
 
 ## Learning objectives
 
@@ -90,7 +116,7 @@ A `GROUP BY category_id` query produces one row per category. Both can return th
 From the repository root, connect with:
 
 ```powershell
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 Then run:
@@ -121,3 +147,7 @@ Create the `logs` directory before running the script. Execute SQL*Plus from the
 - `NULL` prices are ignored by `SUM` and `AVG`; the current dataset uses non-NULL prices.
 - Analytic calculations are not guaranteed to be faster than alternative queries. Examine execution plans when performance matters.
 - The lesson uses `SELECT` statements and anonymous PL/SQL verification only; it does not perform DML or DDL.
+
+---
+
+[← 前の課題](../lesson04_window_functions_basics/course05_lesson04.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson06_query_refactoring/course05_lesson06.md)

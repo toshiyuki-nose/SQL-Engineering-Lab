@@ -1,4 +1,24 @@
-# Lesson 06 — Aggregation and Grouping
+# Course 02 · Lesson 06 — Aggregation and Grouping
+
+[← 前の課題](../lesson05_sql_functions/course02_lesson05.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../../course03_multiple_tables_and_relationships/lesson01_relational_database_basics/course03_lesson01.md)
+
+## 冊数を数える
+
+Lesson 01 は Course 01 の learning_topics、以降は books を使います。
+
+**予想してみよう**　副題がある本だけを数えると売場全体の冊数になりますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+COUNT(*) は15、COUNT(subtitle) は7です。カテゴリ別にも数え、各列の合計がそれぞれ一致するか確認します。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [表を変更せずに復習](../../docs/course02_replay.md) · [演習SQL](course02_lesson06.sql)
+
 
 > Learn how to summarize multiple rows and analyze groups of data.
 
@@ -54,7 +74,7 @@ This moves us from row-level retrieval toward analytical SQL.
 
 ---
 
-# 1. Learning Objectives
+## 1. Learning Objectives
 
 By the end of this lesson, you will be able to:
 
@@ -72,7 +92,7 @@ By the end of this lesson, you will be able to:
 
 ---
 
-# 2. Recommended Setup
+## 2. Recommended Setup
 
 Continue using:
 
@@ -108,7 +128,7 @@ Run:
 
 ---
 
-# 3. From Rows to Summaries
+## 3. From Rows to Summaries
 
 Until now, we have mainly asked:
 
@@ -156,7 +176,7 @@ summary value
 
 ---
 
-# 4. COUNT
+## 4. COUNT
 
 `COUNT` counts rows or non-NULL values.
 
@@ -180,7 +200,7 @@ BOOK_COUNT
 
 ---
 
-# 5. COUNT and NULL
+## 5. COUNT and NULL
 
 There is an important difference between:
 
@@ -227,7 +247,7 @@ This is an important property of aggregate functions.
 
 ---
 
-# 6. SUM
+## 6. SUM
 
 `SUM` calculates a total.
 
@@ -281,7 +301,7 @@ value for many books
 
 ---
 
-# 7. AVG
+## 7. AVG
 
 `AVG` calculates the average of numeric values.
 
@@ -317,7 +337,7 @@ formatted result
 
 ---
 
-# 8. MIN and MAX
+## 8. MIN and MAX
 
 `MIN` returns the smallest value.
 
@@ -336,7 +356,7 @@ These functions are useful for understanding the range of data.
 
 ---
 
-# 9. Multiple Aggregate Functions
+## 9. Multiple Aggregate Functions
 
 Multiple summaries can be calculated in one query.
 
@@ -355,7 +375,7 @@ entire table.
 
 ---
 
-# 10. GROUP BY
+## 10. GROUP BY
 
 Aggregate functions become much more powerful when combined with `GROUP BY`.
 
@@ -411,7 +431,7 @@ Now each result row represents one category rather than one book.
 
 ---
 
-# 11. Grouping with Multiple Aggregates
+## 11. Grouping with Multiple Aggregates
 
 We can calculate several measures for each category.
 
@@ -445,7 +465,7 @@ This distinction becomes increasingly important in analytics and BI.
 
 ---
 
-# 12. Aggregating Expressions
+## 12. Aggregating Expressions
 
 Expressions from earlier lessons can also be aggregated.
 
@@ -475,7 +495,7 @@ Now we can compare inventory value across categories.
 
 ---
 
-# 13. WHERE Before Aggregation
+## 13. WHERE Before Aggregation
 
 `WHERE` filters rows before they are grouped and aggregated.
 
@@ -523,7 +543,7 @@ aggregate each group
 
 ---
 
-# 14. HAVING
+## 14. HAVING
 
 `WHERE` filters rows.
 
@@ -560,7 +580,7 @@ HAVING COUNT(*) >= 3;
 
 ---
 
-# 15. WHERE vs HAVING
+## 15. WHERE vs HAVING
 
 A useful mental model is:
 
@@ -612,7 +632,7 @@ removes categories that do not have at least two remaining books.
 
 ---
 
-# 16. GROUP BY Rule
+## 16. GROUP BY Rule
 
 Consider:
 
@@ -652,7 +672,7 @@ This distinction is central to understanding grouped queries.
 
 ---
 
-# 17. Sorting Aggregated Results
+## 17. Sorting Aggregated Results
 
 `ORDER BY` can be used after aggregation.
 
@@ -682,7 +702,7 @@ ORDER BY
 
 ---
 
-# 18. Clause Order
+## 18. Clause Order
 
 Our queries have gradually grown throughout Course 02.
 
@@ -732,7 +752,7 @@ ORDER BY
 
 ---
 
-# 19. Building Aggregate Queries Incrementally
+## 19. Building Aggregate Queries Incrementally
 
 As queries become more complex, build them gradually.
 
@@ -797,9 +817,9 @@ Execute again
 
 ---
 
-# 20. Exercises
+## 20. Exercises
 
-## Exercise 1
+### Exercise 1
 
 Count all books.
 
@@ -811,7 +831,7 @@ COUNT(*)
 
 ---
 
-## Exercise 2
+### Exercise 2
 
 Count books that have a subtitle.
 
@@ -824,7 +844,7 @@ COUNT(subtitle)
 
 ---
 
-## Exercise 3
+### Exercise 3
 
 Calculate:
 
@@ -838,7 +858,7 @@ Round the average price to two decimal places.
 
 ---
 
-## Exercise 4
+### Exercise 4
 
 Calculate the total number of books currently in stock.
 
@@ -850,7 +870,7 @@ SUM(stock)
 
 ---
 
-## Exercise 5
+### Exercise 5
 
 Calculate the total inventory value.
 
@@ -862,7 +882,7 @@ SUM(price * stock)
 
 ---
 
-## Exercise 6
+### Exercise 6
 
 Count books by category.
 
@@ -875,7 +895,7 @@ BOOK_COUNT
 
 ---
 
-## Exercise 7
+### Exercise 7
 
 For each category, calculate:
 
@@ -887,7 +907,7 @@ TOTAL_STOCK
 
 ---
 
-## Exercise 8
+### Exercise 8
 
 For each category, calculate total inventory value.
 
@@ -895,7 +915,7 @@ Display the category with the largest inventory value first.
 
 ---
 
-## Exercise 9
+### Exercise 9
 
 Analyze only books currently in stock.
 
@@ -907,7 +927,7 @@ For each category:
 
 ---
 
-## Exercise 10 — Business Question
+### Exercise 10 — Business Question
 
 The bookstore wants a category-level inventory report.
 
@@ -928,9 +948,9 @@ Translate the requirement into one SQL query.
 
 ---
 
-# 21. Engineering Notes
+## 21. Engineering Notes
 
-## Aggregation changes the meaning of a result row
+### Aggregation changes the meaning of a result row
 
 Before grouping:
 
@@ -956,7 +976,7 @@ Always understand what one row of your result represents.
 
 ---
 
-## COUNT(*) and COUNT(column) are different
+### COUNT(*) and COUNT(column) are different
 
 ```sql
 COUNT(*)
@@ -974,7 +994,7 @@ This difference matters whenever nullable columns are involved.
 
 ---
 
-## WHERE and HAVING solve different problems
+### WHERE and HAVING solve different problems
 
 Use:
 
@@ -996,7 +1016,7 @@ Do not treat them as interchangeable.
 
 ---
 
-## Aggregation connects SQL to analytics
+### Aggregation connects SQL to analytics
 
 A query such as:
 
@@ -1022,7 +1042,7 @@ These ideas later appear repeatedly in analytical systems, reporting, and BI.
 
 ---
 
-# 22. Lesson Summary
+## 22. Lesson Summary
 
 In this lesson, we moved from row-level SQL to summary-level SQL.
 
@@ -1069,7 +1089,7 @@ You can now move from raw table rows to useful summarized information.
 
 ---
 
-# Course 02 Complete
+## Course 02 Complete
 
 You have completed:
 
@@ -1094,7 +1114,7 @@ The next stage moves beyond a single table.
 
 ---
 
-# Next Course
+## Next Course
 
 Continue to the next course:
 
@@ -1117,3 +1137,7 @@ Subqueries
 
 Instead of asking questions about only books, we will begin connecting books
 to other business entities.
+
+---
+
+[← 前の課題](../lesson05_sql_functions/course02_lesson05.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../../course03_multiple_tables_and_relationships/lesson01_relational_database_basics/course03_lesson01.md)

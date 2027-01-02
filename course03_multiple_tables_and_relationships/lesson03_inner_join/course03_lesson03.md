@@ -1,4 +1,30 @@
-# Lesson 03 - INNER JOIN
+# Course 03 · Lesson 03 — INNER JOIN
+
+[← 前の課題](../lesson02_creating_related_tables/course03_lesson02.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson04_outer_join/course03_lesson04.md)
+
+## 結合後の行数を予想する
+
+Course 02 の副題追加済み15冊を使います。Lesson 02 で表の構造が変わります。
+
+**予想してみよう**　本1冊に著者が2人なら、著者別の一覧に何行出ますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+対応する組が2つあるので2行です。カテゴリを結ぶ場合との違いを、結合キーに注目して説明します。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course03_lesson03.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course03_multiple_tables_and_relationships/lesson03_inner_join/logs'
+```
+
 
 ## Overview
 
@@ -68,7 +94,7 @@ After completing this lesson, you should be able to:
 
 ---
 
-# 1. Why Do We Need JOIN?
+## 1. Why Do We Need JOIN?
 
 Consider the current `BOOKS` table.
 
@@ -128,7 +154,7 @@ This is one of the central ideas of relational databases.
 
 ---
 
-# 2. INNER JOIN
+## 2. INNER JOIN
 
 The basic syntax is:
 
@@ -164,7 +190,7 @@ CATEGORIES.CATEGORY_ID
 
 ---
 
-# 3. INNER JOIN Returns Matching Rows
+## 3. INNER JOIN Returns Matching Rows
 
 An `INNER JOIN` returns rows for which the JOIN condition matches.
 
@@ -190,7 +216,7 @@ This behavior becomes especially important when we later study:
 
 ---
 
-# 4. Table Aliases
+## 4. Table Aliases
 
 Writing full table names repeatedly can make SQL difficult to read.
 
@@ -227,7 +253,7 @@ Aliases become particularly useful when joining three or more tables.
 
 ---
 
-# 5. Joining BOOKS and CATEGORIES
+## 5. Joining BOOKS and CATEGORIES
 
 The first relationship we will query is:
 
@@ -255,7 +281,7 @@ This allows us to retrieve the descriptive category name instead of only the cat
 
 ---
 
-# 6. JOIN with WHERE
+## 6. JOIN with WHERE
 
 `JOIN` can be combined with the filtering techniques learned in Course 02.
 
@@ -285,7 +311,7 @@ WHERE
 
 ---
 
-# 7. JOIN with ORDER BY
+## 7. JOIN with ORDER BY
 
 JOIN results can also be sorted.
 
@@ -307,7 +333,7 @@ The SQL concepts learned in Course 02 continue to work with multi-table queries.
 
 ---
 
-# 8. Joining Books and Authors
+## 8. Joining Books and Authors
 
 The relationship between books and authors is different.
 
@@ -345,7 +371,7 @@ Therefore, retrieving book titles and author names requires three tables.
 
 ---
 
-# 9. Three-Table JOIN
+## 9. Three-Table JOIN
 
 The JOIN path is:
 
@@ -379,7 +405,7 @@ This is the first three-table JOIN in SQL-Engineering-Lab.
 
 ---
 
-# 10. Why BOOK_AUTHORS Is Necessary
+## 10. Why BOOK_AUTHORS Is Necessary
 
 Suppose a book has two authors.
 
@@ -413,7 +439,7 @@ This is expected behavior.
 
 ---
 
-# 11. Joining All Four Tables
+## 11. Joining All Four Tables
 
 We can continue the relationship path and retrieve:
 
@@ -457,7 +483,7 @@ This query demonstrates how normalized tables can be reconstructed into useful b
 
 ---
 
-# 12. JOIN with Aggregation
+## 12. JOIN with Aggregation
 
 JOIN can also be combined with aggregation.
 
@@ -478,7 +504,7 @@ This combines concepts from Course 02 with relational queries from Course 03.
 
 ---
 
-# 13. Count Authors per Book
+## 13. Count Authors per Book
 
 The junction table also allows us to count relationships.
 
@@ -508,7 +534,7 @@ This demonstrates an important idea:
 
 ---
 
-# 14. Logical Query Structure
+## 14. Logical Query Structure
 
 A useful way to read a JOIN query is:
 
@@ -542,7 +568,7 @@ This conceptual order is useful when reading increasingly complex SQL.
 
 ---
 
-# 15. Practical Example
+## 15. Practical Example
 
 Suppose we want to answer:
 
@@ -598,7 +624,7 @@ This is much closer to the type of query used in real database applications and 
 
 ---
 
-# 16. Execution Log
+## 16. Execution Log
 
 Starting with Course 03, SQL-Engineering-Lab records SQL*Plus execution output using `SPOOL`.
 
@@ -628,7 +654,7 @@ This provides a persistent execution record even when the SQL*Plus terminal outp
 
 ---
 
-# 17. Summary
+## 17. Summary
 
 In this lesson, you learned:
 
@@ -657,7 +683,7 @@ Useful combined information
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Lesson 04:
 
@@ -666,3 +692,7 @@ OUTER JOIN
 ```
 
 In the next lesson, we will investigate what happens when related rows do **not** exist and learn how to preserve unmatched rows using outer joins.
+
+---
+
+[← 前の課題](../lesson02_creating_related_tables/course03_lesson02.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson04_outer_join/course03_lesson04.md)

@@ -1,3 +1,19 @@
+-- Lab: course03_lesson02 | WRITE | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
+SET SERVEROUTPUT ON
 /*
 ==============================================================================
 SQL-Engineering-Lab
@@ -32,7 +48,7 @@ protecting the database.
 ==============================================================================
 */
 
-SPOOL logs/lesson02.log
+SPOOL logs/lesson02.log CREATE
 
 PROMPT
 PROMPT ============================================================
@@ -328,16 +344,15 @@ PROMPT Oracle should reject the following relationship.
 PROMPT
 
 SAVEPOINT before_invalid_author;
-
-INSERT INTO book_authors (
-    book_id,
-    author_id
-)
-VALUES (
-    1001,
-    999
-);
-
+BEGIN
+    INSERT INTO book_authors (book_id, author_id) VALUES (1001, 999);
+    RAISE_APPLICATION_ERROR(-20096, 'Unexpected insert success');
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE <> -2291 THEN RAISE; END IF;
+        DBMS_OUTPUT.PUT_LINE('Expected: ORA-02291 - missing author rejected (foreign key).');
+END;
+/
 ROLLBACK TO before_invalid_author;
 
 PROMPT
@@ -358,16 +373,15 @@ PROMPT Oracle should reject the duplicate relationship.
 PROMPT
 
 SAVEPOINT before_duplicate_relationship;
-
-INSERT INTO book_authors (
-    book_id,
-    author_id
-)
-VALUES (
-    1001,
-    501
-);
-
+BEGIN
+    INSERT INTO book_authors (book_id, author_id) VALUES (1001, 501);
+    RAISE_APPLICATION_ERROR(-20096, 'Unexpected insert success');
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE <> -1 THEN RAISE; END IF;
+        DBMS_OUTPUT.PUT_LINE('Expected: ORA-00001 - duplicate book and author pair rejected (primary key).');
+END;
+/
 ROLLBACK TO before_duplicate_relationship;
 
 PROMPT
@@ -448,3 +462,6 @@ PROMPT   Lesson 03 - INNER JOIN
 PROMPT ============================================================
 
 SPOOL OFF
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

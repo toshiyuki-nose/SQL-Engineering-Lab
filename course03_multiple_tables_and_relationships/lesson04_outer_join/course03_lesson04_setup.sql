@@ -1,3 +1,29 @@
+-- Lab: course03_lesson04_setup | WRITE | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
+DECLARE
+    conflicts NUMBER;
+BEGIN
+    SELECT (SELECT COUNT(*) FROM categories WHERE category_id = 60 OR category_name = 'Reference')
+         + (SELECT COUNT(*) FROM authors WHERE author_id = 509 OR author_name = 'Noah Anderson')
+    INTO conflicts FROM dual;
+    IF conflicts > 0 THEN
+        RAISE_APPLICATION_ERROR(-20095, 'Check the existing outer join examples. Do not repeat setup.');
+    END IF;
+END;
+/
 /*
 ==============================================================================
 SQL-Engineering-Lab
@@ -45,14 +71,13 @@ SQL*Plus output is written to:
 ==============================================================================
 */
 
-SPOOL logs/setup.log
+SPOOL logs/setup.log CREATE
 
 SET ECHO ON
 SET FEEDBACK ON
 SET LINESIZE 180
 SET PAGESIZE 100
 
-WHENEVER SQLERROR EXIT SQL.SQLCODE
 
 PROMPT
 PROMPT ============================================================
@@ -270,4 +295,5 @@ PROMPT
 
 SPOOL OFF
 
-WHENEVER SQLERROR CONTINUE
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

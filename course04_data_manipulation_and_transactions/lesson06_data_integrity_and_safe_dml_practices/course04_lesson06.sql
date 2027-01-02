@@ -1,3 +1,18 @@
+-- Lab: course04_lesson06 | WRITE | SQL*Plus from repository root
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
 -- Course 04 / Lesson 06 - Data Integrity and Safe DML Practices
 -- Execute from the SQL-Engineering-Lab repository root.
 -- Requires Course 03 Book Store Database, including category 60.
@@ -14,9 +29,8 @@ SET SERVEROUTPUT ON
 SET DEFINE OFF
 COLUMN title FORMAT A36
 COLUMN category_name FORMAT A20
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 
-SPOOL course04_data_manipulation_and_transactions/lesson06_data_integrity_and_safe_dml_practices/logs/lesson06.log
+SPOOL course04_data_manipulation_and_transactions/lesson06_data_integrity_and_safe_dml_practices/logs/lesson06.log CREATE
 
 PROMPT ==========================================================
 PROMPT Course 04 - Lesson 06: Data Integrity and Safe DML Practices
@@ -194,4 +208,6 @@ FROM user_tables WHERE table_name = 'LESSON06_REQUIRED_TITLE';
 PROMPT Lesson 06 completed. Expected constraint errors were handled; practice table dropped.
 PROMPT No explicit COMMIT was issued. CREATE/DROP TABLE performed implicit commits.
 SPOOL OFF
-WHENEVER SQLERROR CONTINUE
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

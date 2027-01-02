@@ -1,10 +1,30 @@
-# Lesson 05 — Creating Your First Database Objects
+# Course 01 · Lesson 05 — Creating Your First Database Objects
+
+[← 前の課題](../lesson04_users_schemas_tablespaces/course01_lesson04.md) · [Course 01 一覧](../course01_README.md) · [次の課題 →](../../course02_sql_fundamentals/lesson01_select_basics/course02_lesson01.md)
+
+## 最初の表を検品する
+
+Oracle の構成と接続先を確認します。既存ユーザーがあれば作成手順を飛ばします。
+
+**予想してみよう**　学習項目が5件あります。READY と PLANNED はそれぞれ何件でしょう。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+初期値は1件と4件です。件数が違えば再投入を止めて ID を照合します。次のコースで使うので表を残します。
+
+</details>
+
+**実行範囲**　表作成・登録・確定。後続で使うため削除不要。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [任意の削除用SQL](course01_lesson05_cleanup.sql) · [演習SQL](course01_lesson05.sql)
+
 
 > Create your first database objects and complete the SQL-Engineering-Lab environment.
 
 ---
 
-# Overview
+## Overview
 
 Throughout Course 01, you prepared and explored the Oracle environment used by **SQL-Engineering-Lab**.
 
@@ -44,7 +64,7 @@ By the end of this lesson, the SQL-Engineering-Lab environment will be ready for
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you will be able to:
 
@@ -61,7 +81,7 @@ After completing this lesson, you will be able to:
 
 ---
 
-# Recommended Setup
+## Recommended Setup
 
 For the main exercises in this lesson, use:
 
@@ -94,7 +114,7 @@ SYS is optional for additional verification.
 
 ---
 
-# Verify the Session
+## Verify the Session
 
 Before creating any database object, verify your current session.
 
@@ -142,7 +162,7 @@ Before modifying the database, always establish your session context.
 
 ---
 
-# Before Creating the Table
+## Before Creating the Table
 
 In Lesson 04, you inspected the objects owned by `SQL_LAB` using:
 
@@ -164,11 +184,11 @@ The object we will create is:
 LEARNING_TOPICS
 ```
 
-If you are repeating this lesson, use the provided `course01_lesson05_cleanup.sql` script before starting again.
+For review, keep the table and run only the SELECT examples. Cleanup permanently removes the table used in Course 02.
 
 ---
 
-# Our First Table
+## Our First Table
 
 The first official table created in SQL-Engineering-Lab will be:
 
@@ -201,7 +221,7 @@ This small dataset will connect Course 01 with the SQL exercises that begin in C
 
 ---
 
-# CREATE TABLE
+## CREATE TABLE
 
 Create the table as `SQL_LAB`.
 
@@ -230,11 +250,11 @@ SQL_LAB.LEARNING_TOPICS
 
 ---
 
-# Understanding the Table Definition
+## Understanding the Table Definition
 
 The table contains four columns.
 
-## TOPIC_ID
+### TOPIC_ID
 
 ```sql
 topic_id NUMBER
@@ -246,7 +266,7 @@ For this table, `TOPIC_ID` identifies each learning topic.
 
 ---
 
-## TOPIC_NAME
+### TOPIC_NAME
 
 ```sql
 topic_name VARCHAR2(100)
@@ -264,7 +284,7 @@ SQL Basics
 
 ---
 
-## STATUS
+### STATUS
 
 ```sql
 status VARCHAR2(20)
@@ -282,7 +302,7 @@ COMPLETED
 
 ---
 
-## CREATED_AT
+### CREATED_AT
 
 ```sql
 created_at DATE
@@ -294,7 +314,7 @@ In this lesson, it will record when the sample row was created.
 
 ---
 
-# What Happened When CREATE TABLE Ran?
+## What Happened When CREATE TABLE Ran?
 
 The statement:
 
@@ -339,14 +359,14 @@ Lesson 02 also configured:
 
 ```sql
 DEFAULT TABLESPACE FREEPDB1_DATA
-QUOTA UNLIMITED ON FREEPDB1_DATA
+QUOTA 50M ON FREEPDB1_DATA
 ```
 
 Those settings now become relevant in practice.
 
 ---
 
-# Verify the Created Object
+## Verify the Created Object
 
 Use the data dictionary to confirm that the table exists.
 
@@ -386,7 +406,7 @@ This connects the table you just created with the tablespace configured earlier 
 
 ---
 
-# Inspect the Table Definition
+## Inspect the Table Definition
 
 SQL*Plus provides the `DESCRIBE` command.
 
@@ -409,7 +429,7 @@ CREATED_AT
 
 ---
 
-# Insert Sample Data
+## Insert Sample Data
 
 Now insert several rows.
 
@@ -452,7 +472,7 @@ For now, the purpose is to place real data inside the environment you created.
 
 ---
 
-# COMMIT
+## COMMIT
 
 After inserting the rows, execute:
 
@@ -491,7 +511,7 @@ COMMIT confirms the transaction.
 
 ---
 
-# Query the Data
+## Query the Data
 
 Now retrieve the rows.
 
@@ -515,7 +535,7 @@ For now, use it simply to verify that the data exists.
 
 ---
 
-# Table, Schema, and Tablespace
+## Table, Schema, and Tablespace
 
 You can now observe the complete relationship.
 
@@ -557,7 +577,7 @@ Rows
 
 ---
 
-# Verify the Tablespace
+## Verify the Tablespace
 
 Execute:
 
@@ -587,7 +607,7 @@ has a visible result.
 
 ---
 
-# Optional Administrator Verification
+## Optional Administrator Verification
 
 If Terminal B from Lesson 04 is still open as:
 
@@ -642,7 +662,7 @@ SYS @ FREEPDB1
 
 ---
 
-# Cleaning Up the Environment
+## Cleaning Up the Environment
 
 Database engineering exercises should be repeatable.
 
@@ -651,7 +671,7 @@ For this reason, Lesson 05 includes a separate cleanup script.
 The basic cleanup operation is:
 
 ```sql
-DROP TABLE learning_topics PURGE;
+DROP TABLE learning_topics;
 ```
 
 This removes the table.
@@ -672,7 +692,7 @@ You can then execute the Lesson 05 exercises again from the beginning.
 
 ---
 
-# Why Keep course01_lesson05_cleanup.sql Separate?
+## Why Keep course01_lesson05_cleanup.sql Separate?
 
 The main lesson creates and uses the learning environment.
 
@@ -694,7 +714,7 @@ This pattern will be useful in later SQL-Engineering-Lab exercises as environmen
 
 ---
 
-# Course 01 Environment
+## Course 01 Environment
 
 At this point, the pieces introduced throughout Course 01 work together.
 
@@ -712,7 +732,7 @@ Oracle Database 23ai Free
             │
             ├── Temporary Tablespace: TEMP
             │
-            ├── Quota: UNLIMITED on FREEPDB1_DATA
+            ├── Quota: 50M on FREEPDB1_DATA
             │
             ├── System Privileges
             │      ├── CREATE SESSION
@@ -730,7 +750,7 @@ It is now a working SQL learning environment.
 
 ---
 
-# Exercises
+## Exercises
 
 Complete the following exercises as `SQL_LAB @ FREEPDB1`.
 
@@ -752,7 +772,7 @@ Complete the following exercises as `SQL_LAB @ FREEPDB1`.
 
 ---
 
-# Engineering Notes
+## Engineering Notes
 
 Creating a table requires more than knowing the `CREATE TABLE` syntax.
 
@@ -798,7 +818,7 @@ The environment is part of the SQL engineering problem.
 
 ---
 
-# Summary
+## Summary
 
 In this lesson, you learned how to:
 
@@ -838,7 +858,7 @@ You now have a working environment for learning SQL.
 
 ---
 
-# Course 01 Complete
+## Course 01 Complete
 
 You have completed:
 
@@ -862,7 +882,7 @@ The foundation is now ready.
 
 ---
 
-# Next Course
+## Next Course
 
 **Course 02 — SQL Fundamentals**
 
@@ -881,3 +901,7 @@ How do we retrieve and work with data using SQL?
 ```
 
 The database environment built in Course 01 will serve as the foundation for the lessons that follow.
+
+---
+
+[← 前の課題](../lesson04_users_schemas_tablespaces/course01_lesson04.md) · [Course 01 一覧](../course01_README.md) · [次の課題 →](../../course02_sql_fundamentals/lesson01_select_basics/course02_lesson01.md)

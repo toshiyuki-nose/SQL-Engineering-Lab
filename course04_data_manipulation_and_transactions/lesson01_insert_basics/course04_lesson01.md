@@ -1,4 +1,30 @@
-# Lesson 01 — INSERT Basics
+# Course 04 · Lesson 01 — INSERT Basics
+
+[← 前の課題](../../course03_multiple_tables_and_relationships/lesson06_subqueries/course03_lesson06.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson02_update_statements/course04_lesson02.md)
+
+## 追加前に確認する
+
+Course 03 の Lesson 04 まで準備した練習用データと、新しい専用セッションが必要です。
+
+**予想してみよう**　練習用 ID が既にあったらどうしますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+そこで中止します。未使用の場合だけ追加し、追加前・直後・取り消し後の対象件数が 0 → 1 → 0 になることを追います。
+
+</details>
+
+**実行範囲**　データ変更あり。取り消しまで確認。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course04_lesson01.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course04_data_manipulation_and_transactions/lesson01_insert_basics/logs'
+```
+
 
 ## Overview
 
@@ -139,7 +165,7 @@ From the repository root in PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force course04_data_manipulation_and_transactions/lesson01_insert_basics/logs | Out-Null
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 After entering the password, run this command inside SQL*Plus:
@@ -173,3 +199,7 @@ The script writes to `course04_data_manipulation_and_transactions/lesson01_inser
 ## Next Lesson
 
 **Lesson 02 — UPDATE Statements:** change selected rows safely using `UPDATE`, `SET`, and `WHERE`.
+
+---
+
+[← 前の課題](../../course03_multiple_tables_and_relationships/lesson06_subqueries/course03_lesson06.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson02_update_statements/course04_lesson02.md)

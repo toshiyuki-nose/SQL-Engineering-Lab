@@ -1,4 +1,24 @@
-# Lesson 02 — Filtering Rows
+# Course 02 · Lesson 02 — Filtering Rows
+
+[← 前の課題](../lesson01_select_basics/course02_lesson01.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson03_sorting_results/course02_lesson03.md)
+
+## 在庫ゼロを抽出する
+
+Lesson 01 は Course 01 の learning_topics、以降は books を使います。
+
+**予想してみよう**　在庫がない本だけを店頭から下げます。対象の ID はどれですか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+stock = 0 は 1003、1008、1014 の3冊です。条件を 2 以下に変えると 1012 が加わります。
+
+</details>
+
+**実行範囲**　初回準備で表作成・登録・確定。演習は参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [表を変更せずに復習](../../docs/course02_replay.md) · [初回準備SQL](course02_lesson02_setup.sql) · [任意の削除用SQL](course02_lesson02_cleanup.sql) · [演習SQL](course02_lesson02.sql)
+
 
 > Learn how to retrieve only the rows that match specific conditions.
 
@@ -41,7 +61,7 @@ This lesson also introduces the first table in the fictional **Book Store Databa
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you will be able to:
 
@@ -59,7 +79,7 @@ After completing this lesson, you will be able to:
 
 ---
 
-# Recommended Setup
+## Recommended Setup
 
 Execute this lesson as:
 
@@ -91,7 +111,7 @@ CON_NAME : FREEPDB1
 
 ---
 
-# 1. Introducing the Book Store Database
+## 1. Introducing the Book Store Database
 
 Lesson 01 used the small `LEARNING_TOPICS` table created in Course 01.
 
@@ -127,7 +147,7 @@ New tables and relationships will be introduced when they become useful for lear
 
 ---
 
-# 2. The BOOKS Table
+## 2. The BOOKS Table
 
 The first table is:
 
@@ -163,7 +183,7 @@ Run `course02_lesson02_setup.sql` before executing the main lesson script.
 
 ---
 
-# 3. What Is WHERE?
+## 3. What Is WHERE?
 
 A `WHERE` clause filters rows.
 
@@ -208,7 +228,7 @@ It does not delete rows from the table.
 
 ---
 
-# 4. Comparison Operators
+## 4. Comparison Operators
 
 SQL provides comparison operators for constructing conditions.
 
@@ -223,7 +243,7 @@ SQL provides comparison operators for constructing conditions.
 
 ---
 
-## Equal To
+### Equal To
 
 Find Technology books:
 
@@ -244,7 +264,7 @@ CATEGORY = 'Technology'
 
 ---
 
-## Not Equal To
+### Not Equal To
 
 Find books that are not Technology books:
 
@@ -259,7 +279,7 @@ WHERE category <> 'Technology';
 
 ---
 
-## Numeric Comparisons
+### Numeric Comparisons
 
 Find books priced at least 3,000:
 
@@ -283,7 +303,7 @@ WHERE price < 2000;
 
 ---
 
-# 5. Character Values
+## 5. Character Values
 
 Character values are written inside single quotation marks.
 
@@ -319,7 +339,7 @@ are different character values.
 
 ---
 
-# 6. AND
+## 6. AND
 
 `AND` requires multiple conditions to be true.
 
@@ -354,7 +374,7 @@ Both must be true
 
 ---
 
-# 7. OR
+## 7. OR
 
 `OR` requires at least one condition to be true.
 
@@ -388,7 +408,7 @@ Either may be true
 
 ---
 
-# 8. NOT
+## 8. NOT
 
 `NOT` reverses a condition.
 
@@ -426,7 +446,7 @@ NOT LIKE
 
 ---
 
-# 9. BETWEEN
+## 9. BETWEEN
 
 `BETWEEN` is useful for ranges.
 
@@ -464,7 +484,7 @@ AND
 
 ---
 
-# 10. IN
+## 10. IN
 
 `IN` is useful when comparing one value against several possible values.
 
@@ -490,7 +510,7 @@ This is often easier to read.
 
 ---
 
-# 11. LIKE
+## 11. LIKE
 
 `LIKE` performs pattern matching on character data.
 
@@ -511,7 +531,7 @@ WHERE title LIKE '%SQL%';
 
 ---
 
-## Percent Wildcard
+### Percent Wildcard
 
 The `%` wildcard represents zero or more characters.
 
@@ -547,7 +567,7 @@ Contains SQL
 
 ---
 
-## Underscore Wildcard
+### Underscore Wildcard
 
 The `_` wildcard represents exactly one character.
 
@@ -568,7 +588,7 @@ _ → exactly one character
 
 ---
 
-# 12. Combining Conditions
+## 12. Combining Conditions
 
 Real business questions often contain several requirements.
 
@@ -610,7 +630,7 @@ Stock is greater than zero
 
 ---
 
-# 13. Operator Precedence and Parentheses
+## 13. Operator Precedence and Parentheses
 
 When `AND` and `OR` appear together, the meaning of a condition can become harder to read.
 
@@ -645,7 +665,7 @@ Readable SQL is preferable to unnecessarily clever SQL.
 
 ---
 
-# 14. Building Filters Incrementally
+## 14. Building Filters Incrementally
 
 Do not begin with the most complicated condition.
 
@@ -703,7 +723,7 @@ Execute again
 
 ---
 
-# 15. Reading a Filtered Query
+## 15. Reading a Filtered Query
 
 Consider:
 
@@ -749,13 +769,13 @@ and currently have stock.
 
 ---
 
-# 16. Exercises
+## 16. Exercises
 
 Use the `BOOKS` table to answer the following questions.
 
 ---
 
-## Exercise 1 — Technology Books
+### Exercise 1 — Technology Books
 
 Retrieve:
 
@@ -775,7 +795,7 @@ category.
 
 ---
 
-## Exercise 2 — Expensive Books
+### Exercise 2 — Expensive Books
 
 Retrieve:
 
@@ -792,7 +812,7 @@ for books priced at least:
 
 ---
 
-## Exercise 3 — Books in Stock
+### Exercise 3 — Books in Stock
 
 Retrieve:
 
@@ -809,7 +829,7 @@ STOCK > 0
 
 ---
 
-## Exercise 4 — Multiple Conditions
+### Exercise 4 — Multiple Conditions
 
 Find Technology books that:
 
@@ -821,7 +841,7 @@ have stock available
 
 ---
 
-## Exercise 5 — Publication Range
+### Exercise 5 — Publication Range
 
 Find books published from:
 
@@ -833,7 +853,7 @@ Use `BETWEEN`.
 
 ---
 
-## Exercise 6 — Multiple Categories
+### Exercise 6 — Multiple Categories
 
 Find books belonging to:
 
@@ -847,7 +867,7 @@ Use `IN`.
 
 ---
 
-## Exercise 7 — Search Titles
+### Exercise 7 — Search Titles
 
 Find titles containing:
 
@@ -859,7 +879,7 @@ Use `LIKE`.
 
 ---
 
-## Exercise 8 — Out of Stock
+### Exercise 8 — Out of Stock
 
 Find books where:
 
@@ -871,7 +891,7 @@ What business meaning might this condition have?
 
 ---
 
-## Exercise 9 — NOT
+### Exercise 9 — NOT
 
 Find books that do not belong to:
 
@@ -895,7 +915,7 @@ Compare the results.
 
 ---
 
-## Exercise 10 — Business Question
+### Exercise 10 — Business Question
 
 Write a query for this requirement:
 
@@ -910,9 +930,9 @@ Build the query incrementally rather than writing everything at once.
 
 ---
 
-# 17. Engineering Notes
+## 17. Engineering Notes
 
-## WHERE Does Not Delete Rows
+### WHERE Does Not Delete Rows
 
 This query:
 
@@ -944,7 +964,7 @@ Do not confuse filtering with data modification.
 
 ---
 
-## Translate Requirements into Conditions
+### Translate Requirements into Conditions
 
 A useful SQL engineering habit is to break a requirement into smaller statements.
 
@@ -981,7 +1001,7 @@ The SQL becomes easier once the business requirement has been translated into ex
 
 ---
 
-## Prefer Readable Conditions
+### Prefer Readable Conditions
 
 These are logically similar:
 
@@ -1007,7 +1027,7 @@ SQL should be written for humans as well as for the database.
 
 ---
 
-# 18. Lesson Summary
+## 18. Lesson Summary
 
 In Lesson 01, you learned:
 
@@ -1059,7 +1079,7 @@ The SQL query is becoming a more precise question about data.
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Filtering determines:
 
@@ -1089,3 +1109,7 @@ ASC
 DESC
 Multiple Sort Columns
 ```
+
+---
+
+[← 前の課題](../lesson01_select_basics/course02_lesson01.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson03_sorting_results/course02_lesson03.md)

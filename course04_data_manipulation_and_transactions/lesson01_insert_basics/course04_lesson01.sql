@@ -1,3 +1,18 @@
+-- Lab: course04_lesson01 | WRITE | SQL*Plus from repository root
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
 -- Course 04 / Lesson 01 - INSERT Basics
 -- Run from the SQL-Engineering-Lab repository root.
 -- Requires Course 03 setup (including category 60).
@@ -10,9 +25,8 @@ SET PAGESIZE 100
 SET LINESIZE 200
 SET SERVEROUTPUT ON
 SET DEFINE OFF
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 
-SPOOL course04_data_manipulation_and_transactions/lesson01_insert_basics/logs/lesson01.log
+SPOOL course04_data_manipulation_and_transactions/lesson01_insert_basics/logs/lesson01.log CREATE
 
 PROMPT ==========================================================
 PROMPT Course 04 - Lesson 01: INSERT Basics
@@ -69,4 +83,6 @@ SELECT COUNT(*) AS remaining_practice_books FROM books WHERE book_id IN (4901, 4
 
 PROMPT Lesson 01 completed. No COMMIT was issued.
 SPOOL OFF
-WHENEVER SQLERROR CONTINUE
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

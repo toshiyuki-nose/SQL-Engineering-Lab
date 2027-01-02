@@ -1,4 +1,24 @@
-# Lesson 03 — Sorting Results
+# Course 02 · Lesson 03 — Sorting Results
+
+[← 前の課題](../lesson02_filtering_rows/course02_lesson02.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson04_expressions_and_null/course02_lesson04.md)
+
+## 同順位を整列する
+
+Lesson 01 は Course 01 の learning_topics、以降は books を使います。
+
+**予想してみよう**　在庫が少ない順で先頭の3冊を毎回同じ順にできますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+stock だけでは同数時の順が決まりません。book_id 昇順も指定すると 1003、1008、1014 の順です。降順に変えて比べます。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [表を変更せずに復習](../../docs/course02_replay.md) · [演習SQL](course02_lesson03.sql)
+
 
 > Learn how to control the order of query results using `ORDER BY`.
 
@@ -42,7 +62,7 @@ By the end of this lesson, you will be able to:
 
 ---
 
-# 1. Recommended Setup
+## 1. Recommended Setup
 
 Connect to:
 
@@ -86,7 +106,7 @@ Expected result:
 
 ---
 
-# 2. Why Do We Need ORDER BY?
+## 2. Why Do We Need ORDER BY?
 
 Consider the following query:
 
@@ -122,7 +142,7 @@ A useful rule is:
 
 ---
 
-# 3. Ascending Order
+## 3. Ascending Order
 
 The default sort direction is ascending.
 
@@ -171,7 +191,7 @@ sorting rules.
 
 ---
 
-# 4. Descending Order
+## 4. Descending Order
 
 Use `DESC` to reverse the sort direction.
 
@@ -203,7 +223,7 @@ This is useful when looking for:
 
 ---
 
-# 5. Sorting Character Values
+## 5. Sorting Character Values
 
 `ORDER BY` can also sort character columns.
 
@@ -228,7 +248,7 @@ numeric columns.
 
 ---
 
-# 6. Sorting by Publication Year
+## 6. Sorting by Publication Year
 
 Suppose the bookstore wants to display newer books first.
 
@@ -257,7 +277,7 @@ The meaning of the sort depends on the business question.
 
 ---
 
-# 7. Sorting by Multiple Columns
+## 7. Sorting by Multiple Columns
 
 Sometimes one column is not enough.
 
@@ -296,7 +316,7 @@ The columns are evaluated from left to right.
 
 ---
 
-# 8. Different Sort Directions
+## 8. Different Sort Directions
 
 Each sort column can have its own direction.
 
@@ -323,7 +343,7 @@ clause.
 
 ---
 
-# 9. Combining WHERE and ORDER BY
+## 9. Combining WHERE and ORDER BY
 
 Lesson 02 introduced `WHERE`.
 
@@ -364,7 +384,7 @@ sort the result
 
 ---
 
-# 10. Clause Order
+## 10. Clause Order
 
 When writing a basic query, the clauses appear in a specific order.
 
@@ -417,7 +437,7 @@ That clause order is invalid.
 
 ---
 
-# 11. Sorting by a Column Not in SELECT
+## 11. Sorting by a Column Not in SELECT
 
 The column used for sorting does not always have to appear in the displayed
 result.
@@ -449,7 +469,7 @@ the query easier to understand.
 
 ---
 
-# 12. Sorting by Column Alias
+## 12. Sorting by Column Alias
 
 A column alias defined in the `SELECT` list can also be referenced by
 `ORDER BY`.
@@ -481,7 +501,7 @@ functions.
 
 ---
 
-# 13. Sorting by Column Position
+## 13. Sorting by Column Position
 
 SQL also allows the position of a selected column to be used in `ORDER BY`.
 
@@ -525,7 +545,7 @@ matters.
 
 ---
 
-# 14. ORDER BY Does Not Change the Table
+## 14. ORDER BY Does Not Change the Table
 
 `ORDER BY` changes the presentation of the query result.
 
@@ -547,7 +567,7 @@ Like the `SELECT` and `WHERE` operations used so far, this is a read operation.
 
 ---
 
-# 15. Deterministic Ordering
+## 15. Deterministic Ordering
 
 Consider:
 
@@ -587,7 +607,7 @@ This is an important engineering principle:
 
 ---
 
-# 16. Building Sorting Queries Incrementally
+## 16. Building Sorting Queries Incrementally
 
 As queries become more complex, build them step by step.
 
@@ -642,23 +662,23 @@ This makes query behavior easier to understand and debug.
 
 ---
 
-# 17. Exercises
+## 17. Exercises
 
 Use the `BOOKS` table to write each query.
 
-## Exercise 1
+### Exercise 1
 
 Display all books from the lowest price to the highest price.
 
 ---
 
-## Exercise 2
+### Exercise 2
 
 Display all books from the highest price to the lowest price.
 
 ---
 
-## Exercise 3
+### Exercise 3
 
 Display the newest books first.
 
@@ -670,7 +690,7 @@ PUBLISHED_YEAR
 
 ---
 
-## Exercise 4
+### Exercise 4
 
 Display books by category.
 
@@ -678,13 +698,13 @@ Within each category, display books from the lowest price to the highest price.
 
 ---
 
-## Exercise 5
+### Exercise 5
 
 Find all `Data Science` books and display the most expensive book first.
 
 ---
 
-## Exercise 6
+### Exercise 6
 
 Find books that are currently in stock.
 
@@ -692,7 +712,7 @@ Display the books with the lowest stock first.
 
 ---
 
-## Exercise 7
+### Exercise 7
 
 Find books priced at `2500` or more.
 
@@ -700,7 +720,7 @@ Display the highest-priced books first.
 
 ---
 
-## Exercise 8
+### Exercise 8
 
 Display:
 
@@ -713,13 +733,13 @@ but sort the result by `PUBLISHED_YEAR` from newest to oldest.
 
 ---
 
-## Exercise 9
+### Exercise 9
 
 Use a column alias for `PRICE` and sort using that alias.
 
 ---
 
-## Exercise 10 — Business Question
+### Exercise 10 — Business Question
 
 The bookstore wants to review books in the `Technology` and `Data Science`
 categories.
@@ -737,9 +757,9 @@ Translate the business requirement into one SQL query.
 
 ---
 
-# 18. Engineering Notes
+## 18. Engineering Notes
 
-## Do not rely on implicit row order
+### Do not rely on implicit row order
 
 A table should not be treated as if its rows have a guaranteed display order.
 
@@ -748,7 +768,7 @@ by its execution strategy.
 
 ---
 
-## Sort only when order matters
+### Sort only when order matters
 
 Sorting requires database work.
 
@@ -761,7 +781,7 @@ Query performance will be explored in later courses.
 
 ---
 
-## Use explicit sort keys
+### Use explicit sort keys
 
 This:
 
@@ -779,7 +799,7 @@ Readable SQL is easier to maintain.
 
 ---
 
-## Think in business questions
+### Think in business questions
 
 Do not begin with syntax alone.
 
@@ -808,7 +828,7 @@ into an explicit condition or operation.
 
 ---
 
-# 19. Lesson Summary
+## 19. Lesson Summary
 
 In this lesson, you learned how to control the order of query results.
 
@@ -855,7 +875,7 @@ ORDER BY
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Continue to:
 
@@ -867,3 +887,7 @@ The next lesson will move beyond simply selecting stored values.
 
 We will begin transforming values with expressions and learn how SQL handles
 missing information with `NULL`.
+
+---
+
+[← 前の課題](../lesson02_filtering_rows/course02_lesson02.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson04_expressions_and_null/course02_lesson04.md)

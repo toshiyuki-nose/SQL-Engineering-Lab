@@ -1,3 +1,9 @@
+-- Lab: course03_lesson06 | READ | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
 /*
 ==============================================================================
 SQL-Engineering-Lab
@@ -50,7 +56,7 @@ SQL*Plus output is written to:
 ==============================================================================
 */
 
-SPOOL logs/lesson06.log
+SPOOL logs/lesson06.log CREATE
 
 SET ECHO ON
 SET FEEDBACK ON
@@ -768,3 +774,6 @@ PROMPT ============================================================
 PROMPT
 
 SPOOL OFF
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

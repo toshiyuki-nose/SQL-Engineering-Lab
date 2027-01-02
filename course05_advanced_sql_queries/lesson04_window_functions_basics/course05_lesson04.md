@@ -1,4 +1,30 @@
-# Course 05 — Lesson 04: Window Functions Basics
+# Course 05 · Lesson 04 — Window Functions Basics
+
+[← 前の課題](../lesson03_set_operations/course05_lesson03.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson05_advanced_window_functions/course05_lesson05.md)
+
+## 同順位を扱う
+
+Course 03 の結合と Course 02 の集計を先に確認します。
+
+**予想してみよう**　同価格の2冊を両方1位とする場合、次は何位ですか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+RANK は3位、DENSE_RANK は2位です。表示用の並び順と順位判定の列を分けて考えます。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course05_lesson04.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course05_advanced_sql_queries/lesson04_window_functions_basics/logs'
+```
+
 
 ## Learning objectives
 
@@ -81,11 +107,11 @@ WHERE rn = 1;
 1. Connect to `SQL_LAB` on `FREEPDB1` using SQL*Plus.
 2. Run `course05_lesson04.sql` from the repository root.
 3. Review the nine numbered sections and the final validation output.
-4. Save and submit `logs/lesson04.log` for review.
+4. Keep the log private. Share only a sanitized summary of row counts and discrepancies.
 
 ```powershell
-cd E:\SQL\SQL-Engineering-Lab
-sqlplus sql_lab@localhost:1521/FREEPDB1
+# Open PowerShell at the repository root
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 ```sql
@@ -103,3 +129,7 @@ sqlplus sql_lab@localhost:1521/FREEPDB1
 ## Next lesson
 
 Lesson 05 — Advanced Window Functions: `LAG`, `LEAD`, running totals, and explicit window frames.
+
+---
+
+[← 前の課題](../lesson03_set_operations/course05_lesson03.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson05_advanced_window_functions/course05_lesson05.md)

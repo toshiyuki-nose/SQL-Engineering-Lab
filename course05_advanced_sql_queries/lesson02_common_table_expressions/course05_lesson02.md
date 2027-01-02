@@ -1,5 +1,30 @@
-# Course 05 — Advanced SQL Queries
-# Lesson 02 — Common Table Expressions (CTEs)
+# Course 05 · Lesson 02 — Common Table Expressions (CTEs)
+
+[← 前の課題](../lesson01_case_expressions/course05_lesson01.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson03_set_operations/course05_lesson03.md)
+
+## 処理を段階に分ける
+
+Course 03 の結合と Course 02 の集計を先に確認します。
+
+**予想してみよう**　WITH の途中結果だけを確かめるにはどうしますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+最後の SELECT を確認したい段階の SELECT に替えます。各段階で1行の意味と件数を書き、次の文で名前を使えるか説明します。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course05_lesson02.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course05_advanced_sql_queries/lesson02_common_table_expressions/logs'
+```
+
 
 ## Overview
 
@@ -161,10 +186,10 @@ Build a report that lists each category's name, total book count, number of book
 
 ## 9. Execution
 
-From the repository root (`E:\SQL\SQL-Engineering-Lab`), connect to SQL*Plus:
+From the repository root, connect to SQL*Plus:
 
 ```powershell
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 Then run:
@@ -188,3 +213,7 @@ Create the `logs` folder before running the script. SQL*Plus resolves the relati
 - [ ] Book-count verification passes.
 - [ ] No unexpected Oracle errors.
 - [ ] Execution log saved for review.
+
+---
+
+[← 前の課題](../lesson01_case_expressions/course05_lesson01.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson03_set_operations/course05_lesson03.md)

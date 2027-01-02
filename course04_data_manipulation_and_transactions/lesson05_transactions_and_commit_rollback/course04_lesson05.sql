@@ -1,3 +1,18 @@
+-- Lab: course04_lesson05 | WRITE | SQL*Plus from repository root
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
 -- Course 04 / Lesson 05 - Transactions and COMMIT / ROLLBACK
 -- Run in a NEW, DEDICATED SQL*Plus session with no pending work.
 -- This lesson intentionally executes COMMIT. It commits all pending session work.
@@ -12,8 +27,7 @@ SET LINESIZE 200
 SET SERVEROUTPUT ON
 SET DEFINE OFF
 COLUMN title FORMAT A36
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
-SPOOL course04_data_manipulation_and_transactions/lesson05_transactions_and_commit_rollback/logs/lesson05.log
+SPOOL course04_data_manipulation_and_transactions/lesson05_transactions_and_commit_rollback/logs/lesson05.log CREATE
 
 PROMPT ==========================================================
 PROMPT Course 04 - Lesson 05: Transactions and COMMIT / ROLLBACK
@@ -105,4 +119,6 @@ END;
 /
 PROMPT Lesson 05 completed. COMMIT and ROLLBACK were demonstrated.
 SPOOL OFF
-WHENEVER SQLERROR CONTINUE
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

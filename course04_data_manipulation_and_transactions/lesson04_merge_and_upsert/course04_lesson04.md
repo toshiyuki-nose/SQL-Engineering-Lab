@@ -1,4 +1,30 @@
-# Lesson 04 — MERGE and Upsert
+# Course 04 · Lesson 04 — MERGE and Upsert
+
+[← 前の課題](../lesson03_delete_statements/course04_lesson03.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson05_transactions_and_commit_rollback/course04_lesson05.md)
+
+## 追加と更新を分ける
+
+Course 03 の Lesson 04 まで準備した練習用データと、新しい専用セッションが必要です。
+
+**予想してみよう**　同じ入荷情報を2回受け取ったら、どちらの処理に進みますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+ON のキーが一致すれば更新側です。加算と上書きで2回目の結果が変わる例を紙に書きます。
+
+</details>
+
+**実行範囲**　データ変更あり。取り消しまで確認。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course04_lesson04.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course04_data_manipulation_and_transactions/lesson04_merge_and_upsert/logs'
+```
+
 
 ## Overview
 
@@ -138,12 +164,12 @@ Always choose a stable `ON` key. Matching on nonunique attributes such as a book
 
 ## 8. Run the Script
 
-From the repository root, create the lesson and log directories using the **separate PowerShell commands provided in the chat**.
+Create the logs directory as shown at the top of this lesson. Connect from the repository root.
 
 Connect:
 
 ```powershell
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 Run:
@@ -167,3 +193,7 @@ Expected log path:
 - [ ] No SQL or PL/SQL errors.
 
 **Next:** Lesson 05 — Transactions and COMMIT / ROLLBACK.
+
+---
+
+[← 前の課題](../lesson03_delete_statements/course04_lesson03.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson05_transactions_and_commit_rollback/course04_lesson05.md)

@@ -1,3 +1,9 @@
+-- Lab: course05_lesson03 | READ | SQL*Plus from repository root
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
 -- SQL-Engineering-Lab
 -- Course 05 / Lesson 03 - Set Operations
 -- Read-only. Execute from the repository root in SQL*Plus.
@@ -12,9 +18,8 @@ SET DEFINE OFF
 COLUMN title FORMAT A36
 COLUMN category_name FORMAT A20
 COLUMN source_group FORMAT A12
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 
-SPOOL course05_advanced_sql_queries/lesson03_set_operations/logs/lesson03.log
+SPOOL course05_advanced_sql_queries/lesson03_set_operations/logs/lesson03.log CREATE
 
 PROMPT ======================================================
 PROMPT Course 05 - Lesson 03: Set Operations
@@ -187,4 +192,6 @@ END;
 
 PROMPT Lesson 03 completed. All statements were read-only.
 SPOOL OFF
-WHENEVER SQLERROR CONTINUE
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

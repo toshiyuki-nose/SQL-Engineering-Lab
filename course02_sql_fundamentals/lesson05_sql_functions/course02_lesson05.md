@@ -1,4 +1,24 @@
-# Lesson 05 — SQL Functions
+# Course 02 · Lesson 05 — SQL Functions
+
+[← 前の課題](../lesson04_expressions_and_null/course02_lesson04.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson06_aggregation_and_grouping/course02_lesson06.md)
+
+## 文字列を加工する
+
+Lesson 01 は Course 01 の learning_topics、以降は books を使います。
+
+**予想してみよう**　書名の先頭3文字を一覧にしたいとき、元の書名はどうなりますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+SELECT で SUBSTR(title, 1, 3) と title を並べます。1001 は SQL です。長さを変えても元の列は変化しません。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [表を変更せずに復習](../../docs/course02_replay.md) · [演習SQL](course02_lesson05.sql)
+
 
 > Learn how SQL functions transform values and help handle real-world data.
 
@@ -50,7 +70,7 @@ No new table is required.
 
 ---
 
-# 1. Learning Objectives
+## 1. Learning Objectives
 
 By the end of this lesson, you will be able to:
 
@@ -66,7 +86,7 @@ By the end of this lesson, you will be able to:
 
 ---
 
-# 2. Recommended Setup
+## 2. Recommended Setup
 
 Continue using:
 
@@ -114,7 +134,7 @@ Run:
 
 ---
 
-# 3. What Is a SQL Function?
+## 3. What Is a SQL Function?
 
 A SQL function takes input and returns a value.
 
@@ -152,7 +172,7 @@ The function transforms the value only for the query result.
 
 ---
 
-# 4. Functions and Expressions
+## 4. Functions and Expressions
 
 A function can be thought of as another way to create an expression.
 
@@ -177,7 +197,7 @@ useful questions.
 
 ---
 
-# 5. Character Functions
+## 5. Character Functions
 
 Character functions operate on text values.
 
@@ -192,7 +212,7 @@ SUBSTR
 
 ---
 
-## UPPER
+### UPPER
 
 `UPPER` converts character data to uppercase.
 
@@ -215,7 +235,7 @@ The original stored value is unchanged.
 
 ---
 
-## LOWER
+### LOWER
 
 `LOWER` converts character data to lowercase.
 
@@ -236,7 +256,7 @@ sql fundamentals
 
 ---
 
-## LENGTH
+### LENGTH
 
 `LENGTH` returns the number of characters in a value.
 
@@ -251,7 +271,7 @@ This can be useful when examining data quality or display requirements.
 
 ---
 
-## SUBSTR
+### SUBSTR
 
 `SUBSTR` extracts part of a character value.
 
@@ -279,7 +299,7 @@ SQL Fundame
 
 ---
 
-# 6. Numeric Functions
+## 6. Numeric Functions
 
 Functions can also operate on numeric values.
 
@@ -292,7 +312,7 @@ TRUNC
 
 ---
 
-## ROUND
+### ROUND
 
 `ROUND` rounds a numeric value.
 
@@ -316,7 +336,7 @@ is evaluated and the result is passed to `ROUND`.
 
 ---
 
-## ROUND with Decimal Places
+### ROUND with Decimal Places
 
 The second argument can specify the number of decimal places.
 
@@ -337,7 +357,7 @@ This rounds the calculated result to two decimal places.
 
 ---
 
-## TRUNC
+### TRUNC
 
 `TRUNC` removes digits beyond the specified decimal position without rounding
 them upward.
@@ -364,7 +384,7 @@ TRUNC
 
 ---
 
-# 7. Handling NULL with NVL
+## 7. Handling NULL with NVL
 
 Lesson 04 introduced `NULL`.
 
@@ -412,7 +432,7 @@ This is useful when preparing data for reports and applications.
 
 ---
 
-# 8. Handling NULL with COALESCE
+## 8. Handling NULL with COALESCE
 
 `COALESCE` also helps handle missing values.
 
@@ -452,7 +472,7 @@ returns the first non-NULL value.
 
 ---
 
-# 9. Functions Can Be Nested
+## 9. Functions Can Be Nested
 
 The result of one function can become the input of another function.
 
@@ -489,7 +509,7 @@ Nested functions are common in real SQL.
 
 ---
 
-# 10. Functions in WHERE
+## 10. Functions in WHERE
 
 Functions are not limited to the `SELECT` list.
 
@@ -525,7 +545,7 @@ later.
 
 ---
 
-# 11. Functions in ORDER BY
+## 11. Functions in ORDER BY
 
 Functions and calculated expressions can also be used when sorting.
 
@@ -548,7 +568,7 @@ The alias created in the `SELECT` list is used by `ORDER BY`.
 
 ---
 
-# 12. Combining Functions and Expressions
+## 12. Combining Functions and Expressions
 
 Functions become especially useful when combined with expressions.
 
@@ -586,7 +606,7 @@ This builds directly on the query patterns from Lesson 04.
 
 ---
 
-# 13. Functions Do Not Modify Stored Data
+## 13. Functions Do Not Modify Stored Data
 
 Consider:
 
@@ -619,7 +639,7 @@ This follows the same principle introduced with arithmetic expressions.
 
 ---
 
-# 14. Building Function Queries Incrementally
+## 14. Building Function Queries Incrementally
 
 Do not begin with a large nested expression.
 
@@ -670,9 +690,9 @@ This is easier to debug than writing a complex expression all at once.
 
 ---
 
-# 15. Exercises
+## 15. Exercises
 
-## Exercise 1
+### Exercise 1
 
 Display every book title in uppercase.
 
@@ -684,7 +704,7 @@ UPPER
 
 ---
 
-## Exercise 2
+### Exercise 2
 
 Display every book title in lowercase.
 
@@ -696,7 +716,7 @@ LOWER
 
 ---
 
-## Exercise 3
+### Exercise 3
 
 Display:
 
@@ -714,7 +734,7 @@ Use `BOOK_ID` as a tie-breaker.
 
 ---
 
-## Exercise 4
+### Exercise 4
 
 Display the first 10 characters of every title.
 
@@ -726,7 +746,7 @@ SUBSTR
 
 ---
 
-## Exercise 5
+### Exercise 5
 
 Calculate:
 
@@ -745,7 +765,7 @@ Compare the results.
 
 ---
 
-## Exercise 6
+### Exercise 6
 
 Display every book and its subtitle.
 
@@ -759,7 +779,7 @@ Use `NVL`.
 
 ---
 
-## Exercise 7
+### Exercise 7
 
 Use:
 
@@ -781,7 +801,7 @@ TITLE
 
 ---
 
-## Exercise 8
+### Exercise 8
 
 Display subtitles in uppercase.
 
@@ -800,7 +820,7 @@ NVL
 
 ---
 
-## Exercise 9
+### Exercise 9
 
 Find titles containing `SQL` using:
 
@@ -816,7 +836,7 @@ LIKE
 
 ---
 
-## Exercise 10 — Business Question
+### Exercise 10 — Business Question
 
 The bookstore is preparing a simple catalog review.
 
@@ -835,9 +855,9 @@ Translate the requirement into one SQL query.
 
 ---
 
-# 16. Engineering Notes
+## 16. Engineering Notes
 
-## Functions transform values
+### Functions transform values
 
 A useful mental model is:
 
@@ -853,7 +873,7 @@ The transformed value normally exists only in the query result.
 
 ---
 
-## NVL and COALESCE are related but different
+### NVL and COALESCE are related but different
 
 Both can provide alternatives for `NULL`.
 
@@ -873,7 +893,7 @@ We will prefer whichever communicates the intent most clearly.
 
 ---
 
-## Functions can affect query performance
+### Functions can affect query performance
 
 This condition is convenient:
 
@@ -892,7 +912,7 @@ Indexes and query performance will be explored later.
 
 ---
 
-## Avoid unnecessary nesting
+### Avoid unnecessary nesting
 
 Functions can be nested:
 
@@ -907,7 +927,7 @@ business logic, not simply because they are available.
 
 ---
 
-# 17. Lesson Summary
+## 17. Lesson Summary
 
 In this lesson, we extended our SQL toolkit with functions.
 
@@ -955,7 +975,7 @@ useful information
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Continue to:
 
@@ -987,3 +1007,7 @@ HAVING
 ```
 
 and moves us from row-level queries toward analytical SQL.
+
+---
+
+[← 前の課題](../lesson04_expressions_and_null/course02_lesson04.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson06_aggregation_and_grouping/course02_lesson06.md)

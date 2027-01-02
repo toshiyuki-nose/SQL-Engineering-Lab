@@ -1,3 +1,18 @@
+-- Lab: course06_lesson02 | WRITE | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
 -- Course 06 - Lesson 02: Database Normalization
 -- Oracle Database 23ai Free | FREEPDB1 | SQL_LAB
 -- WARNING: This script creates and populates C06L02_ practice tables.
@@ -132,5 +147,8 @@ FROM (
     FROM c06l02_flat
 ) x;
 
--- Optional inspection: no destructive cleanup is included.
--- Keep C06L02_ tables for Lesson 03, or review and drop them manually later.
+COMMIT;
+-- Optional after review: course06_lesson02_cleanup.sql (permanent).
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

@@ -1,4 +1,30 @@
-# Lesson 06 - Subqueries
+# Course 03 · Lesson 06 — Subqueries
+
+[← 前の課題](../lesson05_multiple_table_joins/course03_lesson05.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../../course04_data_manipulation_and_transactions/lesson01_insert_basics/course04_lesson01.md)
+
+## 該当する行の有無を調べる
+
+Course 02 の副題追加済み15冊を使います。Lesson 02 で表の構造が変わります。
+
+**予想してみよう**　本に紐づかない著者をどう見つけますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+著者ごとに book_authors に一致がないことを NOT EXISTS で確認します。509 が残るか、相関条件を指して説明します。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course03_lesson06.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course03_multiple_tables_and_relationships/lesson06_subqueries/logs'
+```
+
 
 ## Overview
 
@@ -51,7 +77,7 @@ The outer query uses the result returned by the subquery.
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you should be able to:
 
@@ -69,7 +95,7 @@ After completing this lesson, you should be able to:
 
 ---
 
-# 1. Basic Structure
+## 1. Basic Structure
 
 A subquery is enclosed in parentheses.
 
@@ -114,7 +140,7 @@ The subquery produces a value that is used by the outer query.
 
 ---
 
-# 2. Outer Query and Inner Query
+## 2. Outer Query and Inner Query
 
 Consider:
 
@@ -154,7 +180,7 @@ This helps us understand what value the outer query will receive.
 
 ---
 
-# 3. Single-Row Subquery
+## 3. Single-Row Subquery
 
 A single-row subquery returns one row.
 
@@ -198,7 +224,7 @@ This asks:
 
 ---
 
-# 4. Aggregate Functions in Subqueries
+## 4. Aggregate Functions in Subqueries
 
 Aggregate functions are commonly used in subqueries.
 
@@ -236,7 +262,7 @@ The outer query retrieves the book or books with that price.
 
 ---
 
-# 5. Why Not Hard-Code the Value?
+## 5. Why Not Hard-Code the Value?
 
 Suppose the maximum price is currently:
 
@@ -267,7 +293,7 @@ If the data changes, the query still works.
 
 ---
 
-# 6. Multi-Row Subqueries
+## 6. Multi-Row Subqueries
 
 Not every subquery returns one row.
 
@@ -300,7 +326,7 @@ can be used.
 
 ---
 
-# 7. IN with a Subquery
+## 7. IN with a Subquery
 
 Example:
 
@@ -340,7 +366,7 @@ BOOKS
 
 ---
 
-# 8. Subquery Using a Related Table
+## 8. Subquery Using a Related Table
 
 A subquery can also use another related table.
 
@@ -369,7 +395,7 @@ The outer query retrieves the corresponding books.
 
 ---
 
-# 9. EXISTS
+## 9. EXISTS
 
 `EXISTS` checks whether a subquery returns at least one row.
 
@@ -407,7 +433,7 @@ and the book is returned.
 
 ---
 
-# 10. Why SELECT 1 in EXISTS?
+## 10. Why SELECT 1 in EXISTS?
 
 You will often see:
 
@@ -434,7 +460,7 @@ is commonly used to make the intention clear.
 
 ---
 
-# 11. NOT EXISTS
+## 11. NOT EXISTS
 
 `NOT EXISTS` does the opposite.
 
@@ -464,7 +490,7 @@ Therefore this query gives us a useful real example.
 
 ---
 
-# 12. Correlated Subqueries
+## 12. Correlated Subqueries
 
 Consider:
 
@@ -504,7 +530,7 @@ The inner query is related to the current row being evaluated by the outer query
 
 ---
 
-# 13. Conceptual Execution of a Correlated Subquery
+## 13. Conceptual Execution of a Correlated Subquery
 
 Conceptually, we can think of it like this:
 
@@ -531,7 +557,7 @@ The database optimizer may internally execute the query differently.
 
 ---
 
-# 14. Correlated Aggregate Subquery
+## 14. Correlated Aggregate Subquery
 
 Correlated subqueries can also contain aggregate functions.
 
@@ -576,11 +602,11 @@ This is more powerful than comparing every book with one global average.
 
 ---
 
-# 15. Global Average vs Category Average
+## 15. Global Average vs Category Average
 
 These two questions are different.
 
-## Global Average
+### Global Average
 
 > Is this book more expensive than the average of all books?
 
@@ -591,7 +617,7 @@ WHERE price > (
 )
 ```
 
-## Category Average
+### Category Average
 
 > Is this book more expensive than the average within its own category?
 
@@ -607,7 +633,7 @@ The second query is correlated with the current book.
 
 ---
 
-# 16. Subquery and JOIN
+## 16. Subquery and JOIN
 
 Sometimes the same business question can be answered using either a subquery or a JOIN.
 
@@ -659,7 +685,7 @@ However, their structure communicates the question differently.
 
 ---
 
-# 17. Relationship Retrieval vs Existence Testing
+## 17. Relationship Retrieval vs Existence Testing
 
 A useful way to think about the difference is:
 
@@ -697,7 +723,7 @@ The outer result only needs book information.
 
 ---
 
-# 18. NOT EXISTS and Missing Relationships
+## 18. NOT EXISTS and Missing Relationships
 
 Lesson 04 used `LEFT JOIN` and `IS NULL` to find missing relationships.
 
@@ -730,7 +756,7 @@ Instead, learn to recognize both patterns.
 
 ---
 
-# 19. Nested Logic
+## 19. Nested Logic
 
 Subqueries allow SQL to express questions in layers.
 
@@ -766,7 +792,7 @@ Reading SQL from the inside outward can make these queries easier to understand.
 
 ---
 
-# 20. Debugging Subqueries
+## 20. Debugging Subqueries
 
 When a subquery becomes difficult to understand, execute it independently.
 
@@ -805,7 +831,7 @@ This is similar to building JOIN queries incrementally.
 
 ---
 
-# 21. Common Mistake - Multiple Rows with =
+## 21. Common Mistake - Multiple Rows with =
 
 Suppose a subquery returns:
 
@@ -842,7 +868,7 @@ WHERE category_id IN (
 
 ---
 
-# 22. Common Mistake - Forgetting Correlation
+## 22. Common Mistake - Forgetting Correlation
 
 Consider an `EXISTS` query.
 
@@ -877,7 +903,7 @@ The correlation connects the inner query to the current outer row.
 
 ---
 
-# 23. Common Mistake - Hard-Coding Derived Values
+## 23. Common Mistake - Hard-Coding Derived Values
 
 Avoid manually calculating a value and embedding it permanently.
 
@@ -906,7 +932,7 @@ The query should express the rule, not merely today's result.
 
 ---
 
-# 24. Practical Business Questions
+## 24. Practical Business Questions
 
 Subqueries allow us to express useful questions such as:
 
@@ -929,7 +955,7 @@ These are increasingly close to real analytical SQL requirements.
 
 ---
 
-# 25. Execution Log
+## 25. Execution Log
 
 This lesson follows the SQL-Engineering-Lab logging standard.
 
@@ -949,7 +975,7 @@ The `logs` directory is excluded from Git.
 
 ---
 
-# 26. Summary
+## 26. Summary
 
 In this lesson, you learned:
 
@@ -989,7 +1015,7 @@ That distinction can help you choose between a JOIN and an existence-oriented su
 
 ---
 
-# Course 03 Complete
+## Course 03 Complete
 
 With this lesson, Course 03 is complete.
 
@@ -1010,3 +1036,7 @@ Subqueries
 ```
 
 You now have the foundation required to write queries across a relational database rather than querying isolated tables.
+
+---
+
+[← 前の課題](../lesson05_multiple_table_joins/course03_lesson05.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../../course04_data_manipulation_and_transactions/lesson01_insert_basics/course04_lesson01.md)

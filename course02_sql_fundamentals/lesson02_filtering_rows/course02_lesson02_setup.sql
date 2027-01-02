@@ -1,3 +1,18 @@
+-- Lab: course02_lesson02_setup | WRITE | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
 /*
 ==============================================================================
 SQL-Engineering-Lab
@@ -72,7 +87,7 @@ PROMPT
 PROMPT
 PROMPT IMPORTANT:
 PROMPT course02_lesson02_setup.sql creates a new BOOKS table.
-PROMPT If BOOKS already exists, run course02_lesson02_cleanup.sql before running course02_lesson02_setup.sql again.
+PROMPT If BOOKS exists, stop. Use docs/course02_replay.md for review.
 PROMPT
 
 
@@ -218,3 +233,6 @@ PROMPT Expected rows: 15
 PROMPT
 PROMPT BOOKS will be reused in later Course 02 lessons.
 PROMPT ============================================================
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

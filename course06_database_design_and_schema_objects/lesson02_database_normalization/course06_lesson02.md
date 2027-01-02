@@ -1,4 +1,24 @@
-# Course 06 — Lesson 02: Database Normalization
+# Course 06 · Lesson 02 — Database Normalization
+
+[← 前の課題](../lesson01_relational_database_design/course06_lesson01.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson03_constraints_and_data_integrity/course06_lesson03.md)
+
+## 正規化を検証する
+
+主キーと結合を復習します。Lesson 02 以降は専用の表を作るため、空き容量と権限を確認します。
+
+**予想してみよう**　本が2冊なのに一覧が3行でも正しいでしょうか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+1001 は共著です。2冊と3組を区別し、分割後に結合して元の3組を復元できるか調べます。
+
+</details>
+
+**実行範囲**　専用オブジェクト作成・確定あり。削除は別途判断。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [任意の削除用SQL](course06_lesson02_cleanup.sql) · [演習SQL](course06_lesson02.sql)
+
 
 > **Reduce redundancy. Preserve dependencies. Design for consistent updates.**
 
@@ -97,7 +117,7 @@ Use `course06_lesson02.sql` to create *separate practice tables* with the prefix
 
 The script inserts three sample associations, checks their contents, and compares the flat and normalized representations. It does **not** modify the established Book Store tables.
 
-**Execution policy:** Run the SQL once in `SQL_LAB` after reviewing the DDL. The script is not rerunnable without dropping or renaming the `C06L02_` objects. Do not run it against another schema unintentionally.
+**Execution policy:** The first run creates five tables and commits sample data. For review, run Query 01–05 only. For a full reset, verify all five tables belong to this exercise, back up their contents, then use the optional cleanup linked above. It drops child tables first. If setup was interrupted, inspect the remaining objects before any reset.
 
 ### Expected results
 
@@ -137,3 +157,7 @@ The script inserts three sample associations, checks their contents, and compare
 ## 12. Next Lesson
 
 **Lesson 03 — Constraints and Data Integrity:** enforce business rules with primary keys, foreign keys, unique constraints, check constraints, and nullability.
+
+---
+
+[← 前の課題](../lesson01_relational_database_design/course06_lesson01.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson03_constraints_and_data_integrity/course06_lesson03.md)

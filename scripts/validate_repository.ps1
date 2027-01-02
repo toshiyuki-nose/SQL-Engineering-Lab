@@ -10,6 +10,46 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+# Only emit diagnostic labels. Do not print matching lines or credentials.
+function Get-LabContentIssue([string]$Path, [string]$Body) {
+    if ($Body -match '(?im)\b(?:sqlplus|connect|conn)\s+\S+?/[^\s@/]+@|^\s*(?:CREATE USER \S+ |ALTER USER \S+ )?IDENTIFIED\s+BY\s+\S+') {
+        'Possible embedded credential'
+    }
+    if ($Path -notmatch '^course\d{2}_') { return }
+    if ($Path.EndsWith('.md')) {
+        $lines = @(Get-LabProse $Body)
+        if (@($lines -match '^ {0,3}#\s+').Count -ne 1) { 'Expected one H1 heading' }
+        if ($Body -match '(?im)[A-Z]:\\SQL\\|(?:provided|supplied).*?in (?:the )?chat\b') { 'External local instructions' }
+        if ($Path -match '/course(\d+)_lesson\d+\.md$') {
+            $courseNumber = $Matches[1]
+            if (!($lines -match "\]\(\.\./course$($courseNumber)_README\.md\)")) { 'Missing course navigation' }
+        }
+    } elseif ($Path -match '\.sql$') {
+        if ($Path -match '^course07_') {
+            # The six bookstore answers must remain self-contained read-only exercises.
+            $statements = ($Body -replace '(?m)--[^\r\n]*','') -split ';'
+            foreach ($statement in $statements) {
+                if ($statement.Trim() -and $statement -notmatch '^\s*WITH\s+') {
+                    'Course 07 expects standalone WITH queries'
+                    break
+                }
+            }
+        }
+        if ($Path -match '^course0[1-6]_' -and $Body -notmatch '^-- Lab: ') { 'Missing execution header' }
+        if ($Body -match '(?im)^SPOOL\s+\S+\.log(?! +CREATE\s*$)') { 'Use SPOOL CREATE to protect prior logs' }
+        if ($Path -match '_cleanup\.sql$' -and $Body -notmatch '(?im)^ACCEPT lab_confirm NUMBER DEFAULT 0 ') {
+            'Cleanup requires explicit confirmation'
+        }
+        if ($Body -match '(?im)^(?:INSERT INTO|UPDATE |DELETE FROM|MERGE INTO|CREATE TABLE|DROP TABLE|ALTER TABLE|CREATE SEQUENCE|CREATE VIEW|CREATE INDEX)|^-- Lab: .+ \| (WRITE|DROP) \|') {
+            foreach ($key in 'SESSION_USER','CURRENT_SCHEMA','CON_NAME','ISDBA') {
+                if ($Body -notmatch "SYS_CONTEXT\('USERENV',\s*'$key'\)") { "Missing session check for $key" }
+            }
+            if ($Body -notmatch '(?im)^WHENEVER SQLERROR EXIT FAILURE ROLLBACK\s*$' -or
+                $Body -notmatch '(?im)^SET AUTOCOMMIT OFF\s*$') { 'Missing transaction safeguards' }
+        }
+    }
+}
+
 function Read-LabTree($Folder, $Prefix, $Tree) {
     foreach ($item in Get-ChildItem -LiteralPath $Folder -Force) {
         if ($item.Name -in '.git','logs' -or $item.Extension -eq '.log') { continue }
@@ -21,8 +61,14 @@ function Read-LabTree($Folder, $Prefix, $Tree) {
             Read-LabTree $item.FullName "$path/" $Tree
         } else {
             $Tree.Files.Add($path)
+            if ($item.Extension -in '.sql','.md') {
+                $body = [IO.File]::ReadAllText($item.FullName)
+                foreach ($issue in Get-LabContentIssue $path $body) {
+                    $Tree.ContentIssues.Add(@{ Path=$path; Reason=$issue })
+                }
+            }
             if ($item.Extension -eq '.md') {
-                $Tree.Markdown[$path] = [IO.File]::ReadAllText($item.FullName)
+                $Tree.Markdown[$path] = $body
             } elseif ($item.Extension -in '.sql','.yml','.yaml','.ps1') {
                 # Keep only the paths of blank files, never SQL or workflow contents.
                 if ([string]::IsNullOrWhiteSpace([IO.File]::ReadAllText($item.FullName))) {
@@ -69,11 +115,13 @@ function Test-LabInventory($Tree) {
             if ($key -notin $Numbers) { Report-LabIssue $Location "Missing $Kind$key" }
         }
     }
+    foreach ($issue in $Tree.ContentIssues) { Report-LabIssue $issue.Path $issue.Reason }
     foreach ($path in $Tree.Skipped) { Report-LabIssue $path 'Skipped filesystem link' -Warn }
     foreach ($path in $Tree.BlankFiles) {
         Report-LabIssue $path 'Empty or whitespace-only file'
     }
     foreach ($path in @('.github/workflows/validate.yml','README.md','AGENTS.md','docs/oracle_environment.md',
+        'docs/learning_guide.md','docs/course02_replay.md','docs/practice_sheet.md',
         'docs/database_safety.md','docs/sql_standards.md','templates/README.md',
         'templates/course_readme.md','templates/lesson.md','templates/lesson.sql',
         'templates/setup.sql','templates/cleanup.sql')) { Assert-LabFile $path }
@@ -85,6 +133,7 @@ function Test-LabInventory($Tree) {
         course02_lesson04 = @('setup')
         course03_lesson02 = @('setup')
         course03_lesson04 = @('setup')
+        course06_lesson02 = @('cleanup')
         course06_lesson03 = @('cleanup')
         course06_lesson04 = @('cleanup')
         course06_lesson05 = @('cleanup')
@@ -142,7 +191,7 @@ function Test-LabInventory($Tree) {
             }
         }
         $counts[$id] = $numbers.Count
-        $minimum = if ($id -eq '01') { 5 } elseif ([int]$id -le 6) { 6 } else { 1 }
+        $minimum = if ($id -eq '01') { 5 } elseif ([int]$id -le 7) { 6 } else { 1 }
         Test-LabSequence $numbers.Keys $minimum $course 'lesson'
         foreach ($file in $files) {
             if ($file -cmatch "^$course/[^/]+$" -and $file -cne $overview) {
@@ -150,7 +199,7 @@ function Test-LabInventory($Tree) {
             }
         }
     }
-    Test-LabSequence $counts.Keys 6 '.' 'course'
+    Test-LabSequence $counts.Keys 7 '.' 'course'
     foreach ($file in $files) {
         if ($file -match '^(course[^/]*|lesson[^/]*|[^/]+\.sql)$') {
             Report-LabIssue $file 'Misplaced curriculum file'
@@ -261,6 +310,7 @@ try {
         Files = [Collections.Generic.List[string]]::new()
         Dirs = [Collections.Generic.List[string]]::new()
         BlankFiles = [Collections.Generic.List[string]]::new()
+        ContentIssues = [Collections.Generic.List[object]]::new()
         Markdown = @{}
         Skipped = [Collections.Generic.List[string]]::new()
     }
