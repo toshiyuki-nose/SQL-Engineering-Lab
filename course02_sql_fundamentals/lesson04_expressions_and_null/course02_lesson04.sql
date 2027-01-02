@@ -1,3 +1,5 @@
+-- Lab: course02_lesson04 | READ | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
 /*
 ==============================================================================
 SQL-Engineering-Lab

@@ -1,4 +1,24 @@
-# Course 06 — Lesson 05: Sequences and Identity Columns
+# Course 06 · Lesson 05 — Sequences and Identity Columns
+
+[← 前の課題](../lesson04_views/course06_lesson04.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson06_indexes_and_schema_design/course06_lesson06.md)
+
+## 採番方法を選ぶ
+
+主キーと結合を復習します。Lesson 02 以降は専用の表を作るため、空き容量と権限を確認します。
+
+**予想してみよう**　ID 列を省く場合と NULL を指定する場合は同じでしょうか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+BY DEFAULT と BY DEFAULT ON NULL の違いを整理します。連番の欠けだけで行の消失と判断できない理由も説明します。
+
+</details>
+
+**実行範囲**　専用オブジェクト作成・確定あり。削除は別途判断。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [任意の削除用SQL](course06_lesson05_cleanup.sql) · [演習SQL](course06_lesson05.sql)
+
 
 > **Generate identifiers reliably. Understand what Oracle guarantees—and what it does not.**
 
@@ -158,3 +178,7 @@ Review `course06_lesson05.sql`, then:
 ---
 
 **Learn by executing. Verify what happens. Understand why it works.**
+
+---
+
+[← 前の課題](../lesson04_views/course06_lesson04.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson06_indexes_and_schema_design/course06_lesson06.md)

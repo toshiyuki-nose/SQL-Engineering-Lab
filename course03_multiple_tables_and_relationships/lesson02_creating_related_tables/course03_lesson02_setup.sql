@@ -1,3 +1,48 @@
+-- Lab: course03_lesson02_setup | WRITE | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
+SET DEFINE ON
+SET VERIFY OFF
+ACCEPT lab_confirm NUMBER DEFAULT 0 PROMPT 'Permanent change. Type 1 only after checking targets and backup (default 0): '
+BEGIN
+    IF &lab_confirm <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20091, 'Cancelled before changes.');
+    END IF;
+END;
+/
+UNDEFINE lab_confirm
+DECLARE
+    cols NUMBER;
+    known NUMBER;
+    rows_ok NUMBER;
+BEGIN
+    SELECT COUNT(*), COUNT(CASE WHEN column_name IN
+        ('BOOK_ID','TITLE','CATEGORY','PRICE','STOCK','PUBLISHED_YEAR','SUBTITLE')
+        THEN 1 END)
+    INTO cols, known FROM user_tab_columns WHERE table_name = 'BOOKS';
+    SELECT COUNT(*) INTO rows_ok FROM books
+    WHERE book_id BETWEEN 1001 AND 1015 AND category IS NOT NULL;
+    IF cols NOT IN (7) OR known <> cols OR rows_ok <> 15 THEN
+        RAISE_APPLICATION_ERROR(-20092, 'Expected Course 02 BOOKS. Stop and inspect the schema.');
+    END IF;
+    SELECT COUNT(*) INTO rows_ok FROM books;
+    IF rows_ok <> 15 THEN
+        RAISE_APPLICATION_ERROR(-20093, 'Unexpected BOOKS rows. Preserve existing data.');
+    END IF;
+END;
+/
 /*
 ==============================================================================
 SQL-Engineering-Lab
@@ -73,7 +118,6 @@ step has failed.
 ------------------------------------------------------------------------------
 */
 
-WHENEVER SQLERROR EXIT SQL.SQLCODE
 
 -------------------------------------------------------------------------------
 -- Step 1
@@ -158,6 +202,16 @@ PROMPT
 PROMPT === Step 4: Create CATEGORIES ===
 PROMPT
 
+DECLARE
+    existing_names NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO existing_names FROM user_objects
+    WHERE object_name IN ('CATEGORIES','AUTHORS','BOOK_AUTHORS');
+    IF existing_names > 0 THEN
+        RAISE_APPLICATION_ERROR(-20098, 'Related objects already exist. Inspect the previous migration.');
+    END IF;
+END;
+/
 CREATE TABLE categories (
     category_id   NUMBER,
     category_name VARCHAR2(30) NOT NULL,
@@ -410,6 +464,19 @@ PROMPT
 PROMPT === Step 14: Remove Old CATEGORY Column ===
 PROMPT
 
+DECLARE
+    verified NUMBER;
+    total_rows NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO total_rows FROM books;
+    SELECT COUNT(*) INTO verified
+    FROM books b JOIN categories c ON c.category_id = b.category_id
+    WHERE b.category = c.category_name;
+    IF total_rows <> 15 OR verified <> total_rows THEN
+        RAISE_APPLICATION_ERROR(-20094, 'Migration mismatch. Preserve CATEGORY and inspect the mapping.');
+    END IF;
+END;
+/
 ALTER TABLE books
 DROP COLUMN category;
 
@@ -821,4 +888,5 @@ The setup has completed successfully.
 ------------------------------------------------------------------------------
 */
 
-WHENEVER SQLERROR CONTINUE
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

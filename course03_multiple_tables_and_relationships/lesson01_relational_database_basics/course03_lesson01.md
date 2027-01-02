@@ -1,10 +1,32 @@
-# Lesson 01 — Relational Database Basics
+# Course 03 · Lesson 01 — Relational Database Basics
+
+[← 前の課題](../../course02_sql_fundamentals/lesson06_aggregation_and_grouping/course02_lesson06.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson02_creating_related_tables/course03_lesson02.md)
+
+## 表を分ける理由を説明する
+
+Course 02 の副題追加済み15冊を使います。Lesson 02 で表の構造が変わります。
+
+**以前に Lesson 02 を終えた方へ**　移行後の BOOKS には CATEGORY_ID があり、CATEGORY はありません。演習 SQL を一括実行すると、旧列を読む3文で ORA-00904 が発生します。[15冊の復習用データ](../../docs/course02_replay.md)を使い、各文を1つずつ試してください。表や列の情報を調べる文には現在の構成が表示されます。表の削除や初期設定のやり直しは不要です。
+
+**予想してみよう**　同じカテゴリの名称を変更する場合、何か所直しますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+Technology は4冊に現れます。カテゴリを独立させれば名称変更は1行です。書籍から参照するキーを図にします。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course03_lesson01.sql)
+
 
 > Understand how relational databases organize data using tables, keys, and relationships.
 
 ---
 
-# Overview
+## Overview
 
 In Course 02, we worked mainly with one table:
 
@@ -48,7 +70,7 @@ design.
 
 ---
 
-# 1. Learning Objectives
+## 1. Learning Objectives
 
 After completing this lesson, you will be able to:
 
@@ -66,7 +88,7 @@ After completing this lesson, you will be able to:
 
 ---
 
-# 2. Learning Environment
+## 2. Learning Environment
 
 Continue using:
 
@@ -99,7 +121,7 @@ No new tables are created in this lesson.
 
 ---
 
-# 3. From Business Concepts to Tables
+## 3. From Business Concepts to Tables
 
 Consider a bookstore.
 
@@ -137,7 +159,7 @@ A table stores information about instances of an entity.
 
 ---
 
-# 4. Rows and Columns
+## 4. Rows and Columns
 
 Consider the existing `BOOKS` table.
 
@@ -198,7 +220,7 @@ Entity Attribute
 
 ---
 
-# 5. Inspecting BOOKS
+## 5. Inspecting BOOKS
 
 Oracle provides commands and data dictionary views that allow us to inspect
 database objects.
@@ -233,7 +255,7 @@ the query shows tables owned by the `SQL_LAB` schema.
 
 ---
 
-# 6. Primary Keys
+## 6. Primary Keys
 
 A primary key uniquely identifies a row in a table.
 
@@ -278,7 +300,7 @@ It also cannot contain `NULL`.
 
 ---
 
-# 7. Primary Key Constraint
+## 7. Primary Key Constraint
 
 In Course 02, the primary key was defined using:
 
@@ -330,7 +352,7 @@ PK_BOOKS
 
 ---
 
-# 8. Inspecting Primary Key Columns
+## 8. Inspecting Primary Key Columns
 
 `USER_CONSTRAINTS` tells us that a constraint exists.
 
@@ -364,7 +386,7 @@ yourself.
 
 ---
 
-# 9. Why Do We Need Keys?
+## 9. Why Do We Need Keys?
 
 Imagine identifying books only by title.
 
@@ -403,7 +425,7 @@ Keys become especially important when multiple tables are introduced.
 
 ---
 
-# 10. The Problem with Repeated Data
+## 10. The Problem with Repeated Data
 
 The current `BOOKS` table contains:
 
@@ -451,7 +473,7 @@ differently.
 
 ---
 
-# 11. Separating an Entity
+## 11. Separating an Entity
 
 Instead of storing the category name repeatedly, we could create a separate
 table.
@@ -496,7 +518,7 @@ stored in `CATEGORIES`.
 
 ---
 
-# 12. Foreign Keys
+## 12. Foreign Keys
 
 A foreign key is a column, or group of columns, that refers to a key in another
 table.
@@ -530,7 +552,7 @@ CATEGORIES.CATEGORY_ID
 
 ---
 
-# 13. Parent and Child Tables
+## 13. Parent and Child Tables
 
 In a foreign key relationship, we often describe the tables as:
 
@@ -566,7 +588,7 @@ One category can be related to many books.
 
 ---
 
-# 14. One-to-Many Relationships
+## 14. One-to-Many Relationships
 
 The relationship between categories and books is:
 
@@ -608,7 +630,7 @@ One category is associated with several books.
 
 ---
 
-# 15. Referential Integrity
+## 15. Referential Integrity
 
 Suppose the following categories exist:
 
@@ -657,7 +679,7 @@ Referential Integrity
 
 ---
 
-# 16. Foreign Key Constraints
+## 16. Foreign Key Constraints
 
 A foreign key can be defined conceptually as:
 
@@ -683,7 +705,7 @@ CATEGORIES.CATEGORY_ID
 
 ---
 
-# 17. Authors Are More Complicated
+## 17. Authors Are More Complicated
 
 Categories provide a straightforward one-to-many example.
 
@@ -723,7 +745,7 @@ Many-to-Many Relationship
 
 ---
 
-# 18. Many-to-Many Relationships
+## 18. Many-to-Many Relationships
 
 Conceptually:
 
@@ -751,7 +773,7 @@ BOOKS
 
 ---
 
-# 19. Junction Tables
+## 19. Junction Tables
 
 An intermediate table used to represent a many-to-many relationship is often
 called a:
@@ -800,7 +822,7 @@ The relationship itself is represented as rows.
 
 ---
 
-# 20. Keys in a Junction Table
+## 20. Keys in a Junction Table
 
 A junction table normally contains foreign keys to both related tables.
 
@@ -837,7 +859,7 @@ We will explore these structures practically as the Book Store Database grows.
 
 ---
 
-# 21. Current Model vs Future Model
+## 21. Current Model vs Future Model
 
 At the beginning of Course 03, our database still looks approximately like:
 
@@ -883,7 +905,7 @@ Query
 
 ---
 
-# 22. Reading a Relationship Diagram
+## 22. Reading a Relationship Diagram
 
 Consider:
 
@@ -897,7 +919,7 @@ CATEGORIES
 
 Ask four questions.
 
-### Question 1
+#### Question 1
 
 What does each table represent?
 
@@ -915,7 +937,7 @@ BOOK_AUTHORS
     → relationships between books and authors
 ```
 
-### Question 2
+#### Question 2
 
 What identifies each entity?
 
@@ -927,7 +949,7 @@ BOOKS.BOOK_ID
 AUTHORS.AUTHOR_ID
 ```
 
-### Question 3
+#### Question 3
 
 Which columns connect tables?
 
@@ -939,7 +961,7 @@ BOOKS.CATEGORY_ID
 CATEGORIES.CATEGORY_ID
 ```
 
-### Question 4
+#### Question 4
 
 What type of relationship exists?
 
@@ -957,7 +979,7 @@ These questions make JOIN queries much easier to understand later.
 
 ---
 
-# 23. Inspecting Oracle Metadata
+## 23. Inspecting Oracle Metadata
 
 A database engineer should be able to inspect an existing database rather than
 relying only on design documents.
@@ -984,7 +1006,7 @@ We will use these views throughout Course 03.
 
 ---
 
-# 24. Inspecting the Current Schema
+## 24. Inspecting the Current Schema
 
 List the current tables:
 
@@ -1038,7 +1060,7 @@ This is the beginning of schema investigation.
 
 ---
 
-# 25. Engineering Perspective
+## 25. Engineering Perspective
 
 A relationship is not simply something used by a `JOIN`.
 
@@ -1080,9 +1102,9 @@ Together, these form relational database engineering.
 
 ---
 
-# 26. Exercises
+## 26. Exercises
 
-## Exercise 1
+### Exercise 1
 
 Verify your session.
 
@@ -1098,7 +1120,7 @@ Which schema is active?
 
 ---
 
-## Exercise 2
+### Exercise 2
 
 Inspect `BOOKS`.
 
@@ -1112,7 +1134,7 @@ Data Types
 
 ---
 
-## Exercise 3
+### Exercise 3
 
 Use Oracle metadata to find the primary key constraint on `BOOKS`.
 
@@ -1126,7 +1148,7 @@ Constraint Status
 
 ---
 
-## Exercise 4
+### Exercise 4
 
 Find which column belongs to the primary key.
 
@@ -1140,7 +1162,7 @@ BOOK_ID
 
 ---
 
-## Exercise 5
+### Exercise 5
 
 Look at the current `CATEGORY` column.
 
@@ -1161,7 +1183,7 @@ Maintenance
 
 ---
 
-## Exercise 6
+### Exercise 6
 
 Consider the relationship:
 
@@ -1184,7 +1206,7 @@ Potential Foreign Key
 
 ---
 
-## Exercise 7
+### Exercise 7
 
 Consider:
 
@@ -1206,7 +1228,7 @@ One author can write multiple books
 
 ---
 
-# 27. Lesson Summary
+## 27. Lesson Summary
 
 In this lesson, you learned the concepts behind relational database design.
 
@@ -1246,7 +1268,7 @@ Relationships give structure and meaning to the data.
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Continue to:
 
@@ -1269,3 +1291,7 @@ Then we will deliberately test what happens when valid and invalid
 relationships are inserted.
 
 This will allow us to see referential integrity enforced by Oracle itself.
+
+---
+
+[← 前の課題](../../course02_sql_fundamentals/lesson06_aggregation_and_grouping/course02_lesson06.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson02_creating_related_tables/course03_lesson02.md)

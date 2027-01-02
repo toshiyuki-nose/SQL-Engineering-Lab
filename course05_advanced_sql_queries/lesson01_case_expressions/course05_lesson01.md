@@ -1,4 +1,30 @@
-# Lesson 01 — CASE Expressions
+# Course 05 · Lesson 01 — CASE Expressions
+
+[← 前の課題](../../course04_data_manipulation_and_transactions/lesson06_data_integrity_and_safe_dml_practices/course04_lesson06.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson02_common_table_expressions/course05_lesson02.md)
+
+## 条件で分類する
+
+Course 03 の結合と Course 02 の集計を先に確認します。
+
+**予想してみよう**　在庫0と在庫5以下をこの順で判定するのはなぜですか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+CASE は最初に真になる分岐を選びます。順を逆にした場合を 0、5、6、NULL で予想します。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course05_lesson01.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course05_advanced_sql_queries/lesson01_case_expressions/logs'
+```
+
 
 ## Overview
 
@@ -132,12 +158,12 @@ When grouping, include nonaggregated selected columns in the `GROUP BY` clause.
 
 ## 9. Execution
 
-Create the lesson directory and its `logs` directory using the PowerShell commands provided separately in the chat.
+Create the logs directory as shown at the top of this lesson. Connect from the repository root.
 
 From the repository root:
 
 ```powershell
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 In SQL*Plus:
@@ -162,3 +188,7 @@ The script includes environment and table checks, then runs read-only demonstrat
 - [ ] Conditional aggregation was reviewed.
 - [ ] No unexpected Oracle errors appeared in the execution log.
 - [ ] No data was modified.
+
+---
+
+[← 前の課題](../../course04_data_manipulation_and_transactions/lesson06_data_integrity_and_safe_dml_practices/course04_lesson06.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson02_common_table_expressions/course05_lesson02.md)

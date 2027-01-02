@@ -1,5 +1,17 @@
 # Course 04 — Data Manipulation and Transactions
 
+[全コース](../README.md) · [実行前の確認](../docs/learning_guide.md)
+
+Course 03 の Lesson 04 まで準備した練習用データと、新しい専用セッションが必要です。
+
+- [01　追加前に確認する](lesson01_insert_basics/course04_lesson01.md)
+- [02　更新対象を限定する](lesson02_update_statements/course04_lesson02.md)
+- [03　削除範囲を説明する](lesson03_delete_statements/course04_lesson03.md)
+- [04　追加と更新を分ける](lesson04_merge_and_upsert/course04_lesson04.md)
+- [05　取り消せる範囲を判断する](lesson05_transactions_and_commit_rollback/course04_lesson05.md)
+- [06　制約違反を切り分ける](lesson06_data_integrity_and_safe_dml_practices/course04_lesson06.md)
+
+
 Learn how to modify data safely in Oracle Database Free using the Book Store Database developed in earlier courses.
 
 ## Learning objectives
@@ -36,8 +48,9 @@ All six lessons were executed and reviewed in SQL*Plus against the `SQL_LAB` sch
 Example connection (PowerShell):
 
 ```powershell
-cd E:\SQL\SQL-Engineering-Lab
-sqlplus sql_lab@localhost:1521/FREEPDB1
+# Open PowerShell at the repository root
+New-Item -ItemType Directory -Force -Path 'course04_data_manipulation_and_transactions/lesson06_data_integrity_and_safe_dml_practices/logs'
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 Example lesson execution (SQL*Plus):
@@ -56,7 +69,7 @@ Check the execution output and the final cleanup queries before proceeding to th
 
 ## Repository conventions
 
-Each lesson includes a Markdown explanation (`courseNN_lessonNN.md`) and an executable SQL script (`lessonNN.sql`). SQL*Plus execution logs are stored locally in `logs/` and excluded from Git by `.gitignore`.
+Each lesson includes a Markdown explanation (`courseNN_lessonNN.md`) and an executable SQL script (`courseNN_lessonNN.sql`). SQL*Plus execution logs are stored locally in `logs/` and excluded from Git by `.gitignore`.
 
 ## Completion criteria
 

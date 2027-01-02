@@ -1,5 +1,17 @@
 # Course 06 — Database Design and Schema Objects
 
+[全コース](../README.md) · [実行前の確認](../docs/learning_guide.md)
+
+主キーと結合を復習します。Lesson 02 以降は専用の表を作るため、空き容量と権限を確認します。
+
+- [01　1行の意味を決める](lesson01_relational_database_design/course06_lesson01.md)
+- [02　正規化を検証する](lesson02_database_normalization/course06_lesson02.md)
+- [03　不正な入力を防ぐ](lesson03_constraints_and_data_integrity/course06_lesson03.md)
+- [04　ビューの利用者を考える](lesson04_views/course06_lesson04.md)
+- [05　採番方法を選ぶ](lesson05_sequences_and_identity_columns/course06_lesson05.md)
+- [06　検索に合う索引を考える](lesson06_indexes_and_schema_design/course06_lesson06.md)
+
+
 > **Design reliable relational structures. Build reusable Oracle schema objects.**
 
 ## Overview

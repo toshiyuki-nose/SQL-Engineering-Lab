@@ -1,5 +1,7 @@
 # Course {{COURSE}} · Lesson {{LESSON}} — {{TOPIC}}
 
+<!-- Link to ../courseNN_README.md and adjacent lessons. State the client, working directory, setup, changes and recovery. -->
+
 **Goal** · Turn a buyer's request into a list that can be checked before an order is placed.
 
 **Before starting** · You can read rows and select columns. Use the fictional data below. No connection is needed to plan the work. The companion SQL worksheet has separate spaces for both versions.

@@ -1,5 +1,17 @@
 # Course 03 — Multiple Tables and Relationships
 
+[全コース](../README.md) · [実行前の確認](../docs/learning_guide.md)
+
+Course 02 の副題追加済み15冊を使います。Lesson 02 で表の構造が変わります。
+
+- [01　表を分ける理由を説明する](lesson01_relational_database_basics/course03_lesson01.md)
+- [02　関連の誤りを検出する](lesson02_creating_related_tables/course03_lesson02.md)
+- [03　結合後の行数を予想する](lesson03_inner_join/course03_lesson03.md)
+- [04　該当なしを残す](lesson04_outer_join/course03_lesson04.md)
+- [05　複数表の重複を追う](lesson05_multiple_table_joins/course03_lesson05.md)
+- [06　該当する行の有無を調べる](lesson06_subqueries/course03_lesson06.md)
+
+
 > Learn how relational databases connect data across multiple tables.
 
 ---
@@ -84,7 +96,7 @@ Querying related data
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this course, you will be able to:
 
@@ -109,7 +121,7 @@ After completing this course, you will be able to:
 
 ---
 
-# Course Structure
+## Course Structure
 
 | Lesson | Topic |
 |--------|-------|
@@ -122,7 +134,7 @@ After completing this course, you will be able to:
 
 ---
 
-# Learning Flow
+## Learning Flow
 
 Complete the lessons in order.
 
@@ -151,7 +163,7 @@ The database itself will grow together with the lessons.
 
 ---
 
-# Directory Structure
+## Directory Structure
 
 ```text
 course03_multiple_tables_and_relationships/
@@ -173,6 +185,7 @@ course03_multiple_tables_and_relationships/
 │
 ├── lesson04_outer_join/
 │   ├── course03_lesson04.md
+│   ├── course03_lesson04_setup.sql
 │   └── course03_lesson04.sql
 │
 ├── lesson05_multiple_table_joins/
@@ -184,12 +197,11 @@ course03_multiple_tables_and_relationships/
     └── course03_lesson06.sql
 ```
 
-Additional setup or cleanup scripts may be introduced when required by a
-lesson.
+Run the Lesson 02 migration once, after backing up the Course 02 data. Lesson 04 adds unmatched rows once. Keep these for the next course.
 
 ---
 
-# Learning Environment
+## Learning Environment
 
 The Oracle environment created in Course 01 continues to be used.
 
@@ -234,7 +246,7 @@ the current execution context easier to understand.
 
 ---
 
-# Continuing the Book Store Database
+## Continuing the Book Store Database
 
 Course 02 introduced the first table in the Book Store Database:
 
@@ -273,7 +285,7 @@ Course 03 begins separating these concepts into related tables.
 
 ---
 
-# From One Table to Multiple Tables
+## From One Table to Multiple Tables
 
 Imagine storing the author's name directly in `BOOKS`.
 
@@ -319,7 +331,7 @@ This is one of the central ideas of relational database design.
 
 ---
 
-# Entities
+## Entities
 
 An entity represents a business concept about which the database stores
 information.
@@ -350,7 +362,7 @@ Each row represents an instance of that entity.
 
 ---
 
-# Primary Keys
+## Primary Keys
 
 A primary key uniquely identifies a row.
 
@@ -382,7 +394,7 @@ Primary keys allow other tables to refer to a specific row reliably.
 
 ---
 
-# Foreign Keys
+## Foreign Keys
 
 A foreign key represents a relationship with another table.
 
@@ -426,7 +438,7 @@ The database can enforce this relationship using a foreign key constraint.
 
 ---
 
-# Referential Integrity
+## Referential Integrity
 
 A foreign key helps prevent invalid relationships.
 
@@ -469,7 +481,7 @@ This is called referential integrity.
 
 ---
 
-# One-to-Many Relationships
+## One-to-Many Relationships
 
 A common relationship is:
 
@@ -502,7 +514,7 @@ Foreign keys are commonly used to represent this relationship.
 
 ---
 
-# Many-to-Many Relationships
+## Many-to-Many Relationships
 
 Some relationships are more complex.
 
@@ -552,7 +564,7 @@ realistic.
 
 ---
 
-# Planned Book Store Model
+## Planned Book Store Model
 
 During Course 03, the Book Store Database will begin moving toward a structure
 such as:
@@ -607,7 +619,7 @@ Each new object will be introduced when its purpose becomes clear.
 
 ---
 
-# Why Build the Database Gradually?
+## Why Build the Database Gradually?
 
 A common mistake when learning databases is to begin with a large schema before
 understanding why each table exists.
@@ -646,7 +658,7 @@ Why are these tables joined in the first place?
 
 ---
 
-# Lesson 01 — Relational Database Basics
+## Lesson 01 — Relational Database Basics
 
 The first lesson introduces the concepts behind multiple-table databases.
 
@@ -675,7 +687,7 @@ before building more database objects.
 
 ---
 
-# Lesson 02 — Creating Related Tables
+## Lesson 02 — Creating Related Tables
 
 The second lesson begins expanding the Book Store Database.
 
@@ -702,7 +714,7 @@ How does Oracle enforce relationships between tables?
 
 ---
 
-# Lesson 03 — INNER JOIN
+## Lesson 03 — INNER JOIN
 
 Once related tables exist, we need a way to retrieve information from them
 together.
@@ -740,7 +752,7 @@ How can related rows be combined into one result?
 
 ---
 
-# Lesson 04 — OUTER JOIN
+## Lesson 04 — OUTER JOIN
 
 An `INNER JOIN` returns matching relationships.
 
@@ -773,7 +785,7 @@ analysis.
 
 ---
 
-# Lesson 05 — Multiple Table Joins
+## Lesson 05 — Multiple Table Joins
 
 Real queries often require more than two tables.
 
@@ -816,7 +828,7 @@ schema.
 
 ---
 
-# Lesson 06 — Subqueries
+## Lesson 06 — Subqueries
 
 Joins are not the only way to use information from multiple sets of data.
 
@@ -865,7 +877,7 @@ How can the result of one query be used by another query?
 
 ---
 
-# JOINs and Subqueries
+## JOINs and Subqueries
 
 JOINs and subqueries solve related but different problems.
 
@@ -901,7 +913,7 @@ comparing alternatives.
 
 ---
 
-# Reading Relationship Diagrams
+## Reading Relationship Diagrams
 
 Throughout Course 03, diagrams will become increasingly important.
 
@@ -949,7 +961,7 @@ These questions are often more important than memorizing JOIN syntax.
 
 ---
 
-# Query Development Workflow
+## Query Development Workflow
 
 The incremental workflow used in Course 02 continues.
 
@@ -998,7 +1010,7 @@ This makes relationship problems much easier to troubleshoot.
 
 ---
 
-# Working with Multiple SQL*Plus Sessions
+## Working with Multiple SQL*Plus Sessions
 
 Course 03 continues the working pattern introduced earlier.
 
@@ -1042,7 +1054,7 @@ before performing database operations.
 
 ---
 
-# Engineering Perspective
+## Engineering Perspective
 
 Relationships are not simply a SQL syntax feature.
 
@@ -1074,7 +1086,7 @@ Course 03 begins connecting these two perspectives.
 
 ---
 
-# Expected Outcome
+## Expected Outcome
 
 By the end of Course 03, you should be able to look at a small relational model
 such as:
@@ -1123,7 +1135,7 @@ I can understand and query a relational data model.
 
 ---
 
-# Course Progression
+## Course Progression
 
 The SQL-Engineering-Lab progression now becomes:
 
@@ -1163,7 +1175,7 @@ in SQL-Engineering-Lab.
 
 ---
 
-# Next Step
+## Next Step
 
 Begin with:
 

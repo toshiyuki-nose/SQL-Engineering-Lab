@@ -1,4 +1,24 @@
-# Lesson 01 — SELECT Basics
+# Course 02 · Lesson 01 — SELECT Basics
+
+[← 前の課題](../../course01_oracle_environment/lesson05_first_database_objects/course01_lesson05.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson02_filtering_rows/course02_lesson02.md)
+
+## 列を選ぶ
+
+Lesson 01 は Course 01 の learning_topics、以降は books を使います。
+
+**予想してみよう**　学習項目の名前だけを表示したら行数も減りますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+初期データでは topic_name だけを選んでも5行です。status だけに変え、値の種類と行数を比べましょう。
+
+</details>
+
+**実行範囲**　参照のみ。未準備なら復習ガイドへ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [表を変更せずに復習](../../docs/course02_replay.md) · [演習SQL](course02_lesson01.sql)
+
 
 > Learn how to retrieve data from a table using the SELECT statement.
 
@@ -42,7 +62,7 @@ The goal is to understand the basic structure of a SQL query.
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you will be able to:
 
@@ -57,7 +77,7 @@ After completing this lesson, you will be able to:
 
 ---
 
-# Recommended Setup
+## Recommended Setup
 
 This lesson uses the Oracle environment created in Course 01.
 
@@ -94,7 +114,7 @@ Joins
 
 ---
 
-# 1. Verify the Session
+## 1. Verify the Session
 
 Before querying the table, verify your current Oracle session.
 
@@ -142,7 +162,7 @@ Even when working with simple queries, knowing the current session context helps
 
 ---
 
-# 2. What Is SELECT?
+## 2. What Is SELECT?
 
 `SELECT` is used to retrieve data from the database.
 
@@ -179,7 +199,7 @@ SQL is easier to understand when you read the statement as a question about data
 
 ---
 
-# 3. SELECT All Columns
+## 3. SELECT All Columns
 
 The simplest way to inspect a table is to retrieve all its columns.
 
@@ -227,7 +247,7 @@ for every row currently stored in the table.
 
 ---
 
-## When Is SELECT * Useful?
+### When Is SELECT * Useful?
 
 `SELECT *` is convenient when exploring a small or unfamiliar table.
 
@@ -264,7 +284,7 @@ For learning and quick investigation, however, `SELECT *` is very useful.
 
 ---
 
-# 4. SELECT Specific Columns
+## 4. SELECT Specific Columns
 
 You do not need to retrieve every column.
 
@@ -312,7 +332,7 @@ It determines which columns appear in the result.
 
 ---
 
-# 5. Column Order
+## 5. Column Order
 
 The order of columns in the result is determined by the order in which they are written in the `SELECT` list.
 
@@ -368,7 +388,7 @@ A SQL query can present stored data in a form that is useful for a particular pu
 
 ---
 
-# 6. Column Aliases
+## 6. Column Aliases
 
 Sometimes the original column name is not the best label for a query result.
 
@@ -401,7 +421,7 @@ The aliases only affect the query result.
 
 ---
 
-## AS Keyword
+### AS Keyword
 
 The `AS` keyword makes an alias easy to recognize.
 
@@ -425,7 +445,7 @@ In SQL-Engineering-Lab, we will generally use `AS` when it improves readability.
 
 ---
 
-## Aliases with Spaces
+### Aliases with Spaces
 
 An alias can contain spaces when it is enclosed in double quotation marks.
 
@@ -461,7 +481,7 @@ Use descriptive aliases when they make the result easier to understand.
 
 ---
 
-# 7. DISTINCT
+## 7. DISTINCT
 
 A column may contain the same value in multiple rows.
 
@@ -503,7 +523,7 @@ It does not modify the data stored in the table.
 
 ---
 
-## DISTINCT with Multiple Columns
+### DISTINCT with Multiple Columns
 
 `DISTINCT` can also be used with multiple columns.
 
@@ -528,7 +548,7 @@ Therefore, `DISTINCT` applies to the result row produced by the `SELECT` list, n
 
 ---
 
-# 8. Reading a SELECT Statement
+## 8. Reading a SELECT Statement
 
 Consider this query:
 
@@ -595,7 +615,7 @@ and where does it come from?
 
 ---
 
-# 9. Building Queries Incrementally
+## 9. Building Queries Incrementally
 
 When learning SQL, avoid trying to write a complicated query immediately.
 
@@ -646,7 +666,7 @@ This incremental approach becomes increasingly important as SQL queries become m
 
 ---
 
-# 10. Exercises
+## 10. Exercises
 
 Complete the following exercises using `LEARNING_TOPICS`.
 
@@ -656,7 +676,7 @@ Those concepts will be introduced in later lessons.
 
 ---
 
-## Exercise 1 — Retrieve Everything
+### Exercise 1 — Retrieve Everything
 
 Retrieve all columns from `LEARNING_TOPICS`.
 
@@ -669,7 +689,7 @@ FROM ...
 
 ---
 
-## Exercise 2 — Retrieve Topic Names
+### Exercise 2 — Retrieve Topic Names
 
 Display only:
 
@@ -681,7 +701,7 @@ from `LEARNING_TOPICS`.
 
 ---
 
-## Exercise 3 — Retrieve Multiple Columns
+### Exercise 3 — Retrieve Multiple Columns
 
 Display:
 
@@ -693,7 +713,7 @@ STATUS
 
 ---
 
-## Exercise 4 — Change the Display Order
+### Exercise 4 — Change the Display Order
 
 Display the columns in this order:
 
@@ -709,7 +729,7 @@ Did the underlying table structure change?
 
 ---
 
-## Exercise 5 — Use Aliases
+### Exercise 5 — Use Aliases
 
 Display:
 
@@ -727,7 +747,7 @@ LEARNING_STATUS
 
 ---
 
-## Exercise 6 — Find Unique Status Values
+### Exercise 6 — Find Unique Status Values
 
 Display the unique values stored in:
 
@@ -745,7 +765,7 @@ How many different status values currently exist?
 
 ---
 
-## Exercise 7 — Read the Query
+### Exercise 7 — Read the Query
 
 Explain this query in plain language:
 
@@ -767,9 +787,9 @@ What does DISTINCT change?
 
 ---
 
-# 11. Engineering Notes
+## 11. Engineering Notes
 
-## SELECT Does Not Modify Data
+### SELECT Does Not Modify Data
 
 The queries in this lesson retrieve data.
 
@@ -796,7 +816,7 @@ You will work with data modification statements in a later course.
 
 ---
 
-## Result Sets Are Not Tables
+### Result Sets Are Not Tables
 
 A query produces a result set.
 
@@ -829,7 +849,7 @@ The query result is a representation of the data requested by the SQL statement.
 
 ---
 
-## Column Selection Is Intent
+### Column Selection Is Intent
 
 Compare:
 
@@ -860,7 +880,7 @@ A good SQL query should communicate its purpose to both the database and the per
 
 ---
 
-## SQL Keywords and Formatting
+### SQL Keywords and Formatting
 
 SQL keywords are not generally case-sensitive.
 
@@ -903,7 +923,7 @@ It does not change the meaning of the query.
 
 ---
 
-# 12. Lesson Summary
+## 12. Lesson Summary
 
 In this lesson, you learned the foundation of SQL data retrieval.
 
@@ -951,7 +971,7 @@ Most importantly, a `SELECT` query should be understood as a question about data
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 In this lesson, every row in `LEARNING_TOPICS` was available to the query.
 
@@ -989,3 +1009,7 @@ BETWEEN
 IN
 LIKE
 ```
+
+---
+
+[← 前の課題](../../course01_oracle_environment/lesson05_first_database_objects/course01_lesson05.md) · [Course 02 一覧](../course02_README.md) · [次の課題 →](../lesson02_filtering_rows/course02_lesson02.md)

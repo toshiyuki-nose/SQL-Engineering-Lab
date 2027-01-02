@@ -27,7 +27,7 @@ git --no-optional-locks status --short --branch --untracked-files=all
 | 補助 SQL を追加 | 必要なときだけ `_setup.sql`、`_cleanup.sql` を用意する。対象、実行順、再実行時の挙動、復旧方法を記す |
 | 既存教材を修正 | 説明、入力例、SQL、期待結果を照合し、既存の演習手順が成り立つか確認する |
 
-`NN` はそれぞれ2桁の番号です。Course 01 Lesson 01 は解説のみ、Lesson 04 は `_sys.sql` と `_user.sql` の権限別構成を維持します。既存の補助 SQL 10件は検証スクリプトで保護しています。新しい必須の補助 SQL を追加する場合は、検証対象への登録もレビューで相談してください。
+`NN` はそれぞれ2桁の番号です。Course 01 Lesson 01 は解説のみ、Lesson 04 は `_sys.sql` と `_user.sql` の権限別構成を維持します。既存の補助 SQL 11件は検証スクリプトで保護しています。新しい必須の補助 SQL を追加する場合は、検証対象への登録もレビューで相談してください。
 
 解答を開く前に試せるようにします。依頼者に確認する点、手計算できる入力例、間違いを発見できる境界値、仕様変更後も守る条件を入れます。別の SQL でも条件を満たし、その理由を説明できれば正解です。
 
@@ -53,7 +53,7 @@ $LASTEXITCODE
 | 2 | 検証処理の中断 | 読み取り権限や実行環境を確認する。検証結果は未確定 |
 | その他 | 想定外の終了 | 実行したコマンドと原因を確認する |
 
-[検証スクリプト](scripts/validate_repository.ps1)は構成、命名、必須ファイル、空ファイル、進捗表、Markdown の内部リンクなどを検査します。SQL の実行結果や業務要件の正しさは別に確認します。[GitHub Actions の設定](.github/workflows/validate.yml)では、Push と Pull Request（変更のレビュー依頼）時に同じスクリプトを呼び出します。
+[検証スクリプト](scripts/validate_repository.ps1)は構成、命名、必須ファイル、空ファイル、進捗表、Markdown の内部リンク、教材の見出しと一覧へのリンク、接続例への認証情報の混入や SQL の安全対策の一部などを検査します。SQL の実行結果や業務要件の正しさは別に確認します。[GitHub Actions の設定](.github/workflows/validate.yml)では、Push と Pull Request（変更のレビュー依頼）時に同じスクリプトを呼び出します。
 
 ## 5. 差分を確認し、レビューに出す
 

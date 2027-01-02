@@ -1,4 +1,30 @@
-# Lesson 02 — UPDATE Statements
+# Course 04 · Lesson 02 — UPDATE Statements
+
+[← 前の課題](../lesson01_insert_basics/course04_lesson01.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson03_delete_statements/course04_lesson03.md)
+
+## 更新対象を限定する
+
+Course 03 の Lesson 04 まで準備した練習用データと、新しい専用セッションが必要です。
+
+**予想してみよう**　価格を直す前に、どの本が変わるかどう示しますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+同じ WHERE を使う SELECT で ID と旧価格を控えます。更新件数と照合し、対象外の1冊も比較します。
+
+</details>
+
+**実行範囲**　データ変更あり。取り消しまで確認。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course04_lesson02.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course04_data_manipulation_and_transactions/lesson02_update_statements/logs'
+```
+
 
 ## Overview
 
@@ -153,7 +179,7 @@ Run from the repository root. Create the ignored log directory first:
 
 ```powershell
 New-Item -ItemType Directory -Force course04_data_manipulation_and_transactions/lesson02_update_statements/logs | Out-Null
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 In SQL*Plus:
@@ -174,3 +200,7 @@ Review `course04_data_manipulation_and_transactions/lesson02_update_statements/l
 - [ ] No SQL or PL/SQL errors occurred.
 
 **Next:** Lesson 03 — DELETE Statements.
+
+---
+
+[← 前の課題](../lesson01_insert_basics/course04_lesson01.md) · [Course 04 一覧](../course04_README.md) · [次の課題 →](../lesson03_delete_statements/course04_lesson03.md)

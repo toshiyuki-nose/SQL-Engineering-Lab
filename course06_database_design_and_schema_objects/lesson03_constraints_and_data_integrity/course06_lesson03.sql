@@ -1,3 +1,18 @@
+-- Lab: course06_lesson03 | WRITE | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
 -- Course 06 - Lesson 03: Constraints and Data Integrity
 -- Oracle Database 23ai Free | FREEPDB1 | SQL_LAB
 -- First-run script: creates three C06L03_ practice tables and inserts sample data.
@@ -11,7 +26,6 @@ SET LINESIZE 180
 SET PAGESIZE 100
 SET TRIMSPOOL ON
 
-WHENEVER SQLERROR EXIT SQL.SQLCODE
 
 PROMPT === Query 00: Verify session ===
 SELECT USER AS connected_user,
@@ -119,3 +133,6 @@ ORDER BY b.book_id;
 
 PROMPT === Lesson 03 complete: practice tables retained for inspection ===
 -- No DROP statements are included. Review before any manual cleanup.
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

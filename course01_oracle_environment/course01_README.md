@@ -1,4 +1,15 @@
-# Course 1 — Oracle Environment
+# Course 01 — Oracle Environment
+
+[全コース](../README.md) · [実行前の確認](../docs/learning_guide.md)
+
+Oracle の構成と接続先を確認します。既存ユーザーがあれば作成手順を飛ばします。
+
+- [01　接続先を見分ける](lesson01_oracle_database_overview/course01_lesson01.md)
+- [02　学習用ユーザーを確認する](lesson02_connect_to_freepdb1/course01_lesson02.md)
+- [03　実行方法を選ぶ](lesson03_sql_clients/course01_lesson03.md)
+- [04　表の所有者を調べる](lesson04_users_schemas_tablespaces/course01_lesson04.md)
+- [05　最初の表を検品する](lesson05_first_database_objects/course01_lesson05.md)
+
 
 > Build the Oracle environment used throughout SQL-Engineering-Lab.
 
@@ -18,7 +29,7 @@ By the end of this course, you will have a fully working Oracle learning environ
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this course, you will be able to:
 
@@ -32,7 +43,7 @@ After completing this course, you will be able to:
 
 ---
 
-# Course Structure
+## Course Structure
 
 | Lesson | Topic |
 |---------|-------|
@@ -44,7 +55,7 @@ After completing this course, you will be able to:
 
 ---
 
-# Learning Flow
+## Learning Flow
 
 Complete the lessons in order.
 
@@ -68,7 +79,7 @@ Each lesson builds on the previous one.
 
 ---
 
-# Directory Structure
+## Directory Structure
 
 ```
 course01_oracle_environment/
@@ -83,7 +94,7 @@ course01_oracle_environment/
 
 ---
 
-# Expected Outcome
+## Expected Outcome
 
 By the end of this course, your Oracle environment should include:
 
@@ -100,7 +111,7 @@ This environment will be used throughout the remaining courses.
 
 ---
 
-# Next Course
+## Next Course
 
 After completing this course, continue to:
 

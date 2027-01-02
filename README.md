@@ -8,6 +8,10 @@ A hands-on SQL and database engineering learning project built around **Oracle D
 
 ## はじめての方へ
 
+[最初の5分とコース別の再開手順](docs/learning_guide.md) · [表を変えずに復習](docs/course02_replay.md) · [案件の作業シート](docs/practice_sheet.md)
+
+Course 01〜06 は日本語の問いと英語の解説、Course 07 は日本語の業務案件です。まず結果を予想し、実行後に違いの理由を説明してから次へ進みます。
+
 > 「明日は書店の発注日です。在庫が少ない本を、急ぎの順に一覧にしてもらえますか？」
 
 最初の仕事は、発注担当者に質問を返すことです。「少ない」とは何冊でしょう。まだ棚を確認していない本は、在庫ゼロと同じ扱いでよいでしょうか。
@@ -19,11 +23,12 @@ A hands-on SQL and database engineering learning project built around **Oracle D
 | やりたいこと | 入口 |
 |---|---|
 | SQL を初めて読む | [列を選ぶ](course02_sql_fundamentals/lesson01_select_basics/course02_lesson01.md) → [行を絞る](course02_sql_fundamentals/lesson02_filtering_rows/course02_lesson02.md) → [並べ替える](course02_sql_fundamentals/lesson03_sorting_results/course02_lesson03.md) |
+| 書店の依頼から実装・検証・報告まで体験する | [Course 07 の6案件](course07_practical_sql_foundations/course07_README.md) → [在庫未確認書籍の調査](course07_practical_sql_foundations/lesson01_unverified_stock/course07_lesson01.md) |
 | 自分の SQL と解答例を比較する | [演習シート](templates/lesson.md)のヒントと解答を必要なところだけ開く |
 | Oracle で試す準備をする | [安全ガイド](docs/database_safety.md)を読み、[Course 01](course01_oracle_environment/course01_README.md)で環境を確認する |
 | 教材を改善する | [変更の進め方とレビュー基準](CONTRIBUTING.md)を確認する |
 
-教材本編は英語です。日本語の開発手順では、依頼を表す *ticket* や変更後の再確認を表す *regression test* も、具体例と一緒に説明します。
+Course 01〜06 の本編は英語です。Course 07 では、書店からの依頼、SQL の組み立て方、テスト、レビュー、報告を日本語で学べます。最初に期待する結果を書き、必要なときだけヒントや解答を開いてください。
 
 ## Overview
 
@@ -35,7 +40,7 @@ The courses below build from the first SELECT to relational design and schema ob
 
 ## Learning Progress
 
-**Courses 01–06 are complete: 35 lessons in total.**
+**Courses 01–07 · 41 lessons in total.**
 
 | Course | Subject | Lessons | Status |
 |---|---|---:|---|
@@ -45,13 +50,14 @@ The courses below build from the first SELECT to relational design and schema ob
 | [04](course04_data_manipulation_and_transactions/course04_README.md) | Data Manipulation and Transactions | 6 | Complete |
 | [05](course05_advanced_sql_queries/course05_README.md) | Advanced SQL Queries | 6 | Complete |
 | [06](course06_database_design_and_schema_objects/course06_README.md) | Database Design and Schema Objects | 6 | Complete |
-| **Total** | | **35** | |
+| [07](course07_practical_sql_foundations/course07_README.md) | Practical SQL Foundations | 6 | SQL verified on Oracle |
+| **Total** | | **41** | |
 
 The curriculum will continue to grow as new courses are designed and reviewed.
 
 ---
 
-## Completed Curriculum
+## Curriculum
 
 ### Course 01 — Oracle Environment
 
@@ -130,6 +136,12 @@ Design reliable relational structures and build reusable Oracle schema objects.
 
 [Explore Course 06](course06_database_design_and_schema_objects/course06_README.md)
 
+### Course 07 — Practical SQL Foundations
+
+Work through six bookstore requests in Japanese. Start with a missing stock count and finish by reconciling a monthly inventory report. Each lesson includes a change request, tests, a code review and a handoff. The reference queries use fictional rows from DUAL.
+
+[Explore Course 07](course07_practical_sql_foundations/course07_README.md)
+
 ---
 
 ## Learning Environment
@@ -173,11 +185,20 @@ SQL-Engineering-Lab/
 ├── course04_data_manipulation_and_transactions/
 ├── course05_advanced_sql_queries/
 ├── course06_database_design_and_schema_objects/
+├── course07_practical_sql_foundations/
 ├── docs/
+│   ├── course02_replay.md
+│   ├── course07_detailed_design.md
+│   ├── course07_test_data.md
 │   ├── database_safety.md
 │   ├── development_workflow.md
+│   ├── learning_guide.md
 │   ├── oracle_environment.md
+│   ├── phase3_curriculum.md
+│   ├── practical_learning_method.md
+│   ├── practice_sheet.md
 │   └── sql_standards.md
+├── scripts/course07_environment_check.sql
 ├── scripts/validate_repository.ps1
 └── templates/
 ```
@@ -220,7 +241,7 @@ Potential future topics include:
 - Database security and operations
 - An end-to-end database engineering project
 
-These topics are **planned possibilities**, not completed course content. Course 07 and subsequent course structures will be defined as the project progresses.
+See the [Phase 3 curriculum](docs/phase3_curriculum.md) for planned work in Courses 08–15.
 
 ---
 

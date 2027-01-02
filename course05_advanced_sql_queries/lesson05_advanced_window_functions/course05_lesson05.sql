@@ -1,3 +1,9 @@
+-- Lab: course05_lesson05 | READ | SQL*Plus from repository root
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
 -- Course 05 - Lesson 05: Advanced Window Functions
 -- Run from the repository root in SQL*Plus.
 -- This script is read-only.
@@ -18,9 +24,8 @@ COLUMN STOCK FORMAT 999999
 COLUMN FRAME_ROW_COUNT FORMAT 999999
 COLUMN CATEGORY_BOOK_COUNT FORMAT 999999
 
-WHENEVER SQLERROR EXIT SQL.SQLCODE
 
-SPOOL course05_advanced_sql_queries/lesson05_advanced_window_functions/logs/lesson05.log
+SPOOL course05_advanced_sql_queries/lesson05_advanced_window_functions/logs/lesson05.log CREATE
 
 PROMPT ======================================================
 PROMPT Course 05 - Lesson 05: Advanced Window Functions
@@ -216,3 +221,6 @@ END;
 
 PROMPT Lesson 05 completed. All statements were read-only.
 SPOOL OFF
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

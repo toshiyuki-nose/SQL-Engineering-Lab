@@ -1,3 +1,9 @@
+-- Lab: course05_lesson06 | READ | SQL*Plus from repository root
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
 -- Course 05 / Lesson 06: Query Refactoring
 -- Run from the repository root. All statements are read-only.
 SET ECHO ON
@@ -14,8 +20,7 @@ COLUMN CATEGORY_BOOK_COUNT FORMAT 999999
 COLUMN BOOK_COUNT FORMAT 999999
 COLUMN RN FORMAT 999999
 COLUMN PRICE FORMAT 9999990.00
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
-SPOOL course05_advanced_sql_queries/lesson06_query_refactoring/logs/lesson06.log
+SPOOL course05_advanced_sql_queries/lesson06_query_refactoring/logs/lesson06.log CREATE
 
 PROMPT ======================================================
 PROMPT Course 05 - Lesson 06: Query Refactoring
@@ -309,4 +314,6 @@ END;
 
 PROMPT Lesson 06 completed. All statements were read-only.
 SPOOL OFF
-WHENEVER SQLERROR CONTINUE
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

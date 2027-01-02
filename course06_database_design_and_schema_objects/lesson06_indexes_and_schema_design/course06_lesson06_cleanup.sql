@@ -1,3 +1,28 @@
+-- Lab: course06_lesson06_cleanup | DROP | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
+BEGIN
+    IF SYS_CONTEXT('USERENV','SESSION_USER') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'SQL_LAB'
+       OR SYS_CONTEXT('USERENV','CON_NAME') <> 'FREEPDB1'
+       OR SYS_CONTEXT('USERENV','ISDBA') <> 'FALSE' THEN
+        RAISE_APPLICATION_ERROR(-20090, 'Use the dedicated SQL_LAB session in FREEPDB1.');
+    END IF;
+END;
+/
+SET DEFINE ON
+SET VERIFY OFF
+ACCEPT lab_confirm NUMBER DEFAULT 0 PROMPT 'Permanent change. Type 1 only after checking targets and backup (default 0): '
+BEGIN
+    IF &lab_confirm <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20091, 'Cancelled before changes.');
+    END IF;
+END;
+/
+UNDEFINE lab_confirm
 -- Course 06 - Lesson 06: Cleanup
 -- WARNING: permanently removes C06L06_ practice tables and their data.
 -- The three explicitly created indexes are dropped with C06L06_BOOKS.
@@ -10,7 +35,6 @@ SET TRIMSPOOL ON
 COLUMN CONNECTED_USER FORMAT A20
 COLUMN CONTAINER_NAME FORMAT A20
 COLUMN TABLE_NAME FORMAT A25
-WHENEVER SQLERROR EXIT SQL.SQLCODE
 
 PROMPT === Verify cleanup session ===
 SELECT USER AS connected_user, SYS_CONTEXT('USERENV', 'CON_NAME') AS container_name FROM dual;
@@ -44,3 +68,6 @@ SELECT index_name FROM user_indexes
 WHERE index_name LIKE 'IDX_C06L06_%'
 ORDER BY index_name;
 PROMPT === Cleanup complete: expected no rows in both queries ===
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

@@ -1,4 +1,30 @@
-# Course 05 — Lesson 03: Set Operations
+# Course 05 · Lesson 03 — Set Operations
+
+[← 前の課題](../lesson02_common_table_expressions/course05_lesson02.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson04_window_functions_basics/course05_lesson04.md)
+
+## 重複の扱いを選ぶ
+
+Course 03 の結合と Course 02 の集計を先に確認します。
+
+**予想してみよう**　二つの候補リストに同じ本が含まれる場合、何行残しますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+同じ ID だけを選べば UNION は1行、UNION ALL は2行です。異なる出典列を加えた場合も考えます。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はリポジトリ直下です。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course05_lesson03.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course05_advanced_sql_queries/lesson03_set_operations/logs'
+```
+
 
 ## Overview
 
@@ -97,7 +123,7 @@ Choose the construct that matches the question, rather than using them interchan
 From the repository root, connect with SQL*Plus:
 
 ```powershell
-sqlplus sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 Then execute:
@@ -125,3 +151,7 @@ Create the `logs` directory first. Run the script from the repository root so it
 - [ ] No unexpected Oracle errors; existing data unchanged.
 
 **Next:** Lesson 04 — Window Functions Basics.
+
+---
+
+[← 前の課題](../lesson02_common_table_expressions/course05_lesson02.md) · [Course 05 一覧](../course05_README.md) · [次の課題 →](../lesson04_window_functions_basics/course05_lesson04.md)

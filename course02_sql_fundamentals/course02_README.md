@@ -1,5 +1,17 @@
 # Course 02 — SQL Fundamentals
 
+[全コース](../README.md) · [実行前の確認](../docs/learning_guide.md)
+
+Lesson 01 は Course 01 の learning_topics、以降は books を使います。
+
+- [01　列を選ぶ](lesson01_select_basics/course02_lesson01.md)
+- [02　在庫ゼロを抽出する](lesson02_filtering_rows/course02_lesson02.md)
+- [03　同順位を整列する](lesson03_sorting_results/course02_lesson03.md)
+- [04　未入力を判別する](lesson04_expressions_and_null/course02_lesson04.md)
+- [05　文字列を加工する](lesson05_sql_functions/course02_lesson05.md)
+- [06　冊数を数える](lesson06_aggregation_and_grouping/course02_lesson06.md)
+
+
 > Learn how to retrieve, filter, transform, and summarize data using SQL.
 
 ---
@@ -59,7 +71,7 @@ These techniques form the foundation for the more advanced SQL topics introduced
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this course, you will be able to:
 
@@ -83,7 +95,7 @@ After completing this course, you will be able to:
 
 ---
 
-# Course Structure
+## Course Structure
 
 | Lesson | Topic |
 |--------|-------|
@@ -96,7 +108,7 @@ After completing this course, you will be able to:
 
 ---
 
-# Learning Flow
+## Learning Flow
 
 Complete the lessons in order.
 
@@ -125,7 +137,7 @@ By the end of the course, you will be able to move from a simple table query to 
 
 ---
 
-# Directory Structure
+## Directory Structure
 
 ```text
 course02_sql_fundamentals/
@@ -138,7 +150,9 @@ course02_sql_fundamentals/
 │
 ├── lesson02_filtering_rows/
 │   ├── course02_lesson02.md
-│   └── course02_lesson02.sql
+│   ├── course02_lesson02_setup.sql
+│   ├── course02_lesson02.sql
+│   └── course02_lesson02_cleanup.sql
 │
 ├── lesson03_sorting_results/
 │   ├── course02_lesson03.md
@@ -146,6 +160,7 @@ course02_sql_fundamentals/
 │
 ├── lesson04_expressions_and_null/
 │   ├── course02_lesson04.md
+│   ├── course02_lesson04_setup.sql
 │   └── course02_lesson04.sql
 │
 ├── lesson05_sql_functions/
@@ -157,11 +172,11 @@ course02_sql_fundamentals/
     └── course02_lesson06.sql
 ```
 
-Additional files such as `setup.sql`, `cleanup.sql`, or sample data scripts may be introduced when required by a lesson.
+Run each setup once in order. For repeat practice use the [read-only exercises](../docs/course02_replay.md). Cleanup drops the shared table and is not part of the learning sequence.
 
 ---
 
-# Learning Environment
+## Learning Environment
 
 The environment created in Course 01 will continue to be used.
 
@@ -181,7 +196,7 @@ SQL_LAB @ FREEPDB1
 
 ---
 
-# Working with SQL
+## Working with SQL
 
 Before beginning an exercise, verify the current session.
 
@@ -211,7 +226,7 @@ Even when the focus moves to SQL queries, session context remains part of databa
 
 ---
 
-# From Environment to Data
+## From Environment to Data
 
 Course 01 focused mainly on database infrastructure and metadata.
 
@@ -255,7 +270,7 @@ The goal is to ask useful questions about that data.
 
 ---
 
-# The SQL Query Building Process
+## The SQL Query Building Process
 
 Throughout this course, queries will gradually become more expressive.
 
@@ -302,7 +317,7 @@ The goal is to understand how each clause adds meaning to the query.
 
 ---
 
-# Course Dataset Strategy
+## Course Dataset Strategy
 
 The `LEARNING_TOPICS` table created in Course 01 provides a small starting dataset.
 
@@ -332,7 +347,7 @@ Rather than replacing the dataset for every topic, sample data will be developed
 
 ---
 
-# Sample Data Story
+## Sample Data Story
 
 As SQL-Engineering-Lab grows, the exercises will introduce a small fictional business dataset.
 
@@ -368,7 +383,7 @@ Course 02 begins with simple data and focuses on SQL fundamentals.
 
 ---
 
-# Lesson 01 — SELECT Basics
+## Lesson 01 — SELECT Basics
 
 The first lesson introduces the foundation of SQL queries.
 
@@ -391,7 +406,7 @@ What data do I want to retrieve?
 
 ---
 
-# Lesson 02 — Filtering Rows
+## Lesson 02 — Filtering Rows
 
 The second lesson introduces conditions.
 
@@ -421,7 +436,7 @@ Which rows do I need?
 
 ---
 
-# Lesson 03 — Sorting Results
+## Lesson 03 — Sorting Results
 
 The third lesson introduces result ordering.
 
@@ -442,7 +457,7 @@ In what order should the result be displayed?
 
 ---
 
-# Lesson 04 — Expressions and NULL
+## Lesson 04 — Expressions and NULL
 
 The fourth lesson introduces calculated expressions and missing values.
 
@@ -464,7 +479,7 @@ How should values be interpreted or calculated?
 
 ---
 
-# Lesson 05 — SQL Functions
+## Lesson 05 — SQL Functions
 
 The fifth lesson introduces functions that transform values.
 
@@ -499,7 +514,7 @@ How can SQL transform data into a more useful form?
 
 ---
 
-# Lesson 06 — Aggregation and Grouping
+## Lesson 06 — Aggregation and Grouping
 
 The final lesson introduces data summarization.
 
@@ -533,7 +548,7 @@ This represents an important transition from retrieving data to analyzing data.
 
 ---
 
-# SQL as a Data Exploration Language
+## SQL as a Data Exploration Language
 
 SQL is more than a collection of commands.
 
@@ -578,7 +593,7 @@ The second is often more important.
 
 ---
 
-# Engineering Notes
+## Engineering Notes
 
 When writing SQL, avoid immediately trying to build a large query.
 
@@ -608,7 +623,7 @@ This approach will be used throughout SQL-Engineering-Lab.
 
 ---
 
-# Expected Outcome
+## Expected Outcome
 
 By the end of Course 02, you should be comfortable writing queries that:
 
@@ -645,7 +660,7 @@ Instead, you should understand how each clause contributes to the question being
 
 ---
 
-# Next Course
+## Next Course
 
 After completing this course, continue to the next stage of SQL-Engineering-Lab.
 

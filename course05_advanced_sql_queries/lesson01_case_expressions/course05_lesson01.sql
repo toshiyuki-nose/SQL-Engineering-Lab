@@ -1,3 +1,9 @@
+-- Lab: course05_lesson01 | READ | SQL*Plus from repository root
+-- Use a fresh dedicated session. Read the lesson before running this file.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET AUTOCOMMIT OFF
+SET SQLBLANKLINES ON
 -- SQL-Engineering-Lab
 -- Course 05 / Lesson 01 - CASE Expressions
 -- Read-only lab. Execute from the repository root in SQL*Plus.
@@ -9,7 +15,6 @@ SET PAGESIZE 100
 SET LINESIZE 200
 SET SERVEROUTPUT ON
 SET DEFINE OFF
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 
 COLUMN title FORMAT A36
 COLUMN display_title FORMAT A36
@@ -18,7 +23,7 @@ COLUMN price_band FORMAT A16
 COLUMN stock_status FORMAT A16
 COLUMN category_label FORMAT A22
 
-SPOOL course05_advanced_sql_queries/lesson01_case_expressions/logs/lesson01.log
+SPOOL course05_advanced_sql_queries/lesson01_case_expressions/logs/lesson01.log CREATE
 
 PROMPT ======================================================
 PROMPT Course 05 - Lesson 01: CASE Expressions
@@ -152,4 +157,6 @@ FROM dual;
 
 PROMPT Lesson 01 completed. All statements were read-only.
 SPOOL OFF
-WHENEVER SQLERROR CONTINUE
+
+WHENEVER SQLERROR CONTINUE NONE
+WHENEVER OSERROR CONTINUE NONE

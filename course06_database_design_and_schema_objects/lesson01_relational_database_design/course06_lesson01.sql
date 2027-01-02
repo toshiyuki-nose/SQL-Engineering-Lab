@@ -1,3 +1,5 @@
+-- Lab: course06_lesson01 | READ | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
 -- Course 06 - Lesson 01: Relational Database Design
 -- Oracle Database 23ai Free | FREEPDB1 | SQL_LAB
 -- Read-only schema exploration: no DDL or DML.

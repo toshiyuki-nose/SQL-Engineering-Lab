@@ -1,4 +1,30 @@
-# Course 06 — Lesson 04: Views
+# Course 06 · Lesson 04 — Views
+
+[← 前の課題](../lesson03_constraints_and_data_integrity/course06_lesson03.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson05_sequences_and_identity_columns/course06_lesson05.md)
+
+## ビューの利用者を考える
+
+主キーと結合を復習します。Lesson 02 以降は専用の表を作るため、空き容量と権限を確認します。
+
+**予想してみよう**　明細とカテゴリ別集計では、1行が表す内容はどう違いますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+明細は書籍、集計はカテゴリです。同じカテゴリに本を1冊追加したとき、それぞれの行数を紙上で予想します。
+
+</details>
+
+**実行範囲**　専用オブジェクト作成・確定あり。削除は別途判断。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [任意の削除用SQL](course06_lesson04_cleanup.sql) · [演習SQL](course06_lesson04.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course06_database_design_and_schema_objects/lesson04_views/logs'
+```
+
 
 > **Expose reusable query interfaces without duplicating the underlying data.**
 
@@ -185,8 +211,8 @@ A stored view definition may be inspected through dictionary metadata or a tool 
 From PowerShell, open the lesson directory and connect:
 
 ```powershell
-cd E:\SQL\SQL-Engineering-Lab\course06_database_design_and_schema_objects\lesson04_views
-sqlplus sql_lab@localhost:1521/FREEPDB1
+cd .\course06_database_design_and_schema_objects\lesson04_views
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 At the `SQL>` prompt:
@@ -198,7 +224,7 @@ SET SERVEROUTPUT ON
 SET LINESIZE 180
 SET PAGESIZE 100
 SET TRIMSPOOL ON
-SPOOL logs/course06_lesson04_execution.log REPLACE
+SPOOL logs/course06_lesson04_execution.log CREATE
 @course06_lesson04.sql
 SPOOL OFF
 ```
@@ -210,7 +236,7 @@ SPOOL OFF
 The cleanup script removes **only** four `C06L04_V_` views and two `C06L04_` tables, in dependency-safe order. It checks that the session is `SQL_LAB` / `FREEPDB1`, skips missing objects, and verifies that no matching lesson objects remain.
 
 ```sql
-SPOOL logs/course06_lesson04_cleanup.log REPLACE
+SPOOL logs/course06_lesson04_cleanup.log CREATE
 @course06_lesson04_cleanup.sql
 SPOOL OFF
 ```
@@ -238,3 +264,7 @@ The lesson is complete when all four views are created, both expected negative t
 ---
 
 **Learn by executing. Verify what happens. Understand why it works.**
+
+---
+
+[← 前の課題](../lesson03_constraints_and_data_integrity/course06_lesson03.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson05_sequences_and_identity_columns/course06_lesson05.md)

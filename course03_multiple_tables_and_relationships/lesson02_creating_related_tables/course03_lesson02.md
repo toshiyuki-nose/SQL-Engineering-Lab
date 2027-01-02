@@ -1,10 +1,38 @@
-# Lesson 02 — Creating Related Tables
+# Course 03 · Lesson 02 — Creating Related Tables
+
+[← 前の課題](../lesson01_relational_database_basics/course03_lesson01.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson03_inner_join/course03_lesson03.md)
+
+## 関連の誤りを検出する
+
+**実行順**　旧列がある15冊を確認し、控えを作成してから初回準備 SQL を1回だけ実行します。既に CATEGORY_ID へ移行済みなら準備を省きます。本文の移行例はスクリプトの説明です。演習 SQL は ORA-02291 と ORA-00001 だけを想定内として表示します。それ以外のエラーや、失敗するはずの登録が成功した場合は中止します。
+
+Course 02 の副題追加済み15冊を使います。Lesson 02 で表の構造が変わります。
+
+**予想してみよう**　存在しない著者と、登録済みの組み合わせを追加するとどうなりますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+前者は外部キー、後者は複合主キーで拒否されます。移行後の15冊を確認してから、2種類のエラーを区別します。
+
+</details>
+
+**実行範囲**　移行で旧列を削除。バックアップ必須。演習は制約違反を検証。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [表を変更せずに復習](../../docs/course02_replay.md) · [初回準備SQL](course03_lesson02_setup.sql) · [演習SQL](course03_lesson02.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course03_multiple_tables_and_relationships/lesson02_creating_related_tables/logs'
+```
+
 
 > Create related tables and enforce relationships using primary keys and foreign keys.
 
 ---
 
-# Overview
+## Overview
 
 In Lesson 01, we examined the existing `BOOKS` table and learned the concepts
 behind relational database design.
@@ -68,7 +96,7 @@ This lesson moves from relational concepts to actual database implementation.
 
 ---
 
-# 1. Learning Objectives
+## 1. Learning Objectives
 
 After completing this lesson, you will be able to:
 
@@ -86,7 +114,7 @@ After completing this lesson, you will be able to:
 
 ---
 
-# 2. Learning Environment
+## 2. Learning Environment
 
 Execute this lesson as:
 
@@ -117,7 +145,7 @@ Unlike Lesson 01, this lesson modifies the Book Store Database.
 
 ---
 
-# 3. Starting Point
+## 3. Starting Point
 
 At the beginning of this lesson:
 
@@ -159,7 +187,7 @@ Our first goal is to separate category information from `BOOKS`.
 
 ---
 
-# 4. Create CATEGORIES
+## 4. Create CATEGORIES
 
 We will create:
 
@@ -212,7 +240,7 @@ UQ_CATEGORIES_NAME
 
 ---
 
-# 5. Populate CATEGORIES
+## 5. Populate CATEGORIES
 
 The five existing category values are inserted into the new table.
 
@@ -242,7 +270,7 @@ This temporary duplication allows us to migrate the existing data safely.
 
 ---
 
-# 6. Add CATEGORY_ID to BOOKS
+## 6. Add CATEGORY_ID to BOOKS
 
 Next, add:
 
@@ -287,7 +315,7 @@ Apply stronger constraints
 
 ---
 
-# 7. Migrate Existing Category Data
+## 7. Migrate Existing Category Data
 
 The existing text values are mapped to the new category identifiers.
 
@@ -323,7 +351,7 @@ old column is removed.
 
 ---
 
-# 8. Add the Foreign Key
+## 8. Add the Foreign Key
 
 Once every book has a valid `CATEGORY_ID`, we create:
 
@@ -353,7 +381,7 @@ Now Oracle can enforce the relationship.
 
 ---
 
-# 9. Make CATEGORY_ID Required
+## 9. Make CATEGORY_ID Required
 
 Every book in this learning model must belong to a category.
 
@@ -383,7 +411,7 @@ more difficult.
 
 ---
 
-# 10. Remove the Old CATEGORY Column
+## 10. Remove the Old CATEGORY Column
 
 After confirming that:
 
@@ -438,7 +466,7 @@ SUBTITLE
 
 ---
 
-# 11. Create AUTHORS
+## 11. Create AUTHORS
 
 Next, create an independent entity:
 
@@ -458,7 +486,7 @@ The purpose is to learn relationships.
 
 ---
 
-# 12. Why Not Put AUTHOR_ID Directly in BOOKS?
+## 12. Why Not Put AUTHOR_ID Directly in BOOKS?
 
 If every book could have exactly one author, we could create:
 
@@ -482,7 +510,7 @@ A single foreign key in `BOOKS` cannot represent this cleanly.
 
 ---
 
-# 13. Create BOOK_AUTHORS
+## 13. Create BOOK_AUTHORS
 
 To represent the many-to-many relationship, create a junction table:
 
@@ -522,7 +550,7 @@ because the key consists of more than one column.
 
 ---
 
-# 14. Composite Primary Key
+## 14. Composite Primary Key
 
 Consider:
 
@@ -564,11 +592,11 @@ uniquely identifies a relationship.
 
 ---
 
-# 15. Parent and Child Relationships
+## 15. Parent and Child Relationships
 
 After creating the new tables, we have several relationships.
 
-### Categories and Books
+#### Categories and Books
 
 ```text
 CATEGORIES
@@ -592,7 +620,7 @@ BOOKS
 
 ---
 
-### Books and Book Authors
+#### Books and Book Authors
 
 ```text
 BOOKS
@@ -616,7 +644,7 @@ BOOK_AUTHORS
 
 ---
 
-### Authors and Book Authors
+#### Authors and Book Authors
 
 ```text
 AUTHORS
@@ -643,7 +671,7 @@ relationship between books and authors.
 
 ---
 
-# 16. Referential Integrity
+## 16. Referential Integrity
 
 Once foreign keys exist, Oracle protects the relationships.
 
@@ -671,7 +699,7 @@ This is referential integrity in action.
 
 ---
 
-# 17. Testing Invalid Relationships
+## 17. Testing Invalid Relationships
 
 An important part of database engineering is not only testing successful data.
 
@@ -700,7 +728,7 @@ That distinction is important.
 
 ---
 
-# 18. Testing the Composite Primary Key
+## 18. Testing the Composite Primary Key
 
 We should also verify that the same book-author relationship cannot be inserted
 twice.
@@ -732,7 +760,7 @@ Test succeeds
 
 ---
 
-# 19. Inspecting Relationships with Oracle Metadata
+## 19. Inspecting Relationships with Oracle Metadata
 
 We can inspect the new constraints using:
 
@@ -772,7 +800,7 @@ C = Check / NOT NULL related constraints
 
 ---
 
-# 20. Inspecting Foreign Key Targets
+## 20. Inspecting Foreign Key Targets
 
 For a foreign key, Oracle stores information about the referenced constraint.
 
@@ -810,7 +838,7 @@ This is especially useful when investigating unfamiliar schemas.
 
 ---
 
-# 21. Final Model
+## 21. Final Model
 
 After setup, the Book Store Database should look like:
 
@@ -868,9 +896,9 @@ CATEGORIES
 
 ---
 
-# 22. Exercises
+## 22. Exercises
 
-## Exercise 1
+### Exercise 1
 
 Inspect all four tables:
 
@@ -889,7 +917,7 @@ DESCRIBE
 
 ---
 
-## Exercise 2
+### Exercise 2
 
 Find all primary key constraints using:
 
@@ -908,7 +936,7 @@ PK_BOOK_AUTHORS
 
 ---
 
-## Exercise 3
+### Exercise 3
 
 Find all foreign key constraints.
 
@@ -922,7 +950,7 @@ FK_BOOK_AUTHORS_AUTHOR
 
 ---
 
-## Exercise 4
+### Exercise 4
 
 Inspect:
 
@@ -941,7 +969,7 @@ Position 2 → AUTHOR_ID
 
 ---
 
-## Exercise 5
+### Exercise 5
 
 Attempt to create a `BOOK_AUTHORS` relationship using an author that does not
 exist.
@@ -952,7 +980,7 @@ Explain why the error is desirable.
 
 ---
 
-## Exercise 6
+### Exercise 6
 
 Attempt to insert the same book-author relationship twice.
 
@@ -960,7 +988,7 @@ Observe the primary key preventing duplicate relationships.
 
 ---
 
-## Exercise 7
+### Exercise 7
 
 Draw the relationship:
 
@@ -984,9 +1012,9 @@ Relationship Type
 
 ---
 
-# 23. Engineering Notes
+## 23. Engineering Notes
 
-## Do not destroy old data before verifying migration
+### Do not destroy old data before verifying migration
 
 When changing a schema, avoid:
 
@@ -1016,7 +1044,7 @@ This is why `BOOKS.CATEGORY` is not dropped immediately.
 
 ---
 
-## Constraints are executable data rules
+### Constraints are executable data rules
 
 Documentation may say:
 
@@ -1031,7 +1059,7 @@ discipline.
 
 ---
 
-## Failed SQL can represent a successful test
+### Failed SQL can represent a successful test
 
 When intentionally testing a constraint:
 
@@ -1058,7 +1086,7 @@ Expected Constraint Violation
 
 ---
 
-# 24. Lesson Summary
+## 24. Lesson Summary
 
 In this lesson, you moved from relational concepts to actual database
 relationships.
@@ -1095,7 +1123,7 @@ dataset.
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 Continue to:
 
@@ -1121,3 +1149,7 @@ Qualified Column Names
 ```
 
 to follow the relationships created in this lesson.
+
+---
+
+[← 前の課題](../lesson01_relational_database_basics/course03_lesson01.md) · [Course 03 一覧](../course03_README.md) · [次の課題 →](../lesson03_inner_join/course03_lesson03.md)

@@ -1,10 +1,30 @@
-# Lesson 03 — SQL Clients
+# Course 01 · Lesson 03 — SQL Clients
+
+[← 前の課題](../lesson02_connect_to_freepdb1/course01_lesson02.md) · [Course 01 一覧](../course01_README.md) · [次の課題 →](../lesson04_users_schemas_tablespaces/course01_lesson04.md)
+
+## 実行方法を選ぶ
+
+Oracle の構成と接続先を確認します。既存ユーザーがあれば作成手順を飛ばします。
+
+**予想してみよう**　SELECT と SHOW USER は同じ方法で実行できますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+SHOW はクライアント側の命令です。単文実行とスクリプト実行を使い分け、結果がどこに出るか確かめます。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course01_lesson03.sql)
+
 
 > Learn how to work with Oracle Database using SQL*Plus and Oracle SQL Developer.
 
 ---
 
-# Overview
+## Overview
 
 In the previous lesson, you created the `SQL_LAB` user and connected to the `FREEPDB1` pluggable database.
 
@@ -23,7 +43,7 @@ In this lesson, you will learn the basic role of each client and establish the w
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you will be able to:
 
@@ -38,7 +58,7 @@ After completing this lesson, you will be able to:
 
 ---
 
-# What is a SQL Client?
+## What is a SQL Client?
 
 Oracle Database runs as a database server.
 
@@ -57,7 +77,7 @@ In this repository, we will primarily use SQL*Plus and Oracle SQL Developer.
 
 ---
 
-# SQL*Plus
+## SQL*Plus
 
 SQL*Plus is Oracle's command-line interface for Oracle Database.
 
@@ -66,7 +86,7 @@ It allows you to connect to the database and execute SQL directly from a termina
 Example:
 
 ```text
-sqlplus sql_lab/sql_lab@localhost:1521/FREEPDB1
+sqlplus SQL_LAB@//localhost:1521/FREEPDB1
 ```
 
 After connecting successfully, the SQL*Plus prompt appears.
@@ -92,13 +112,13 @@ SQL_LAB
 
 ---
 
-# Basic SQL*Plus Commands
+## Basic SQL*Plus Commands
 
 SQL*Plus provides commands that help you interact with your Oracle session.
 
 These commands are different from SQL statements.
 
-## SHOW USER
+### SHOW USER
 
 Display the currently connected user.
 
@@ -114,7 +134,7 @@ Example:
 
 ---
 
-## SHOW CON_NAME
+### SHOW CON_NAME
 
 Display the current Oracle container.
 
@@ -132,7 +152,7 @@ FREEPDB1
 
 ---
 
-## DESCRIBE
+### DESCRIBE
 
 Display the structure of a database object.
 
@@ -152,7 +172,7 @@ DESC dual
 
 ---
 
-## Running a SQL Script
+### Running a SQL Script
 
 SQL*Plus can execute SQL stored in a file.
 
@@ -162,17 +182,17 @@ For example:
 @course01_lesson03.sql
 ```
 
-You can also specify a path.
+From the repository root, use this relative path instead.
 
 ```text
-@E:\SQL\SQL-Engineering-Lab\course01_oracle_environment\lesson03_sql_clients\course01_lesson03.sql
+@course01_oracle_environment\lesson03_sql_clients\course01_lesson03.sql
 ```
 
 This feature is important throughout SQL-Engineering-Lab because executable SQL examples are stored as `.sql` files.
 
 ---
 
-## SPOOL
+### SPOOL
 
 SQL*Plus can save terminal output to a file.
 
@@ -197,11 +217,11 @@ SPOOL OFF
 
 This is useful when you want to preserve execution results for verification or troubleshooting.
 
-The `oracle_environment.sql` utility used by this repository is an example of this approach.
+The [Oracle environment guide](../../docs/oracle_environment.md) used by this repository is an example of this approach.
 
 ---
 
-## EXIT
+### EXIT
 
 Disconnect from Oracle Database and close SQL*Plus.
 
@@ -211,7 +231,7 @@ EXIT
 
 ---
 
-# SQL Statements vs. SQL*Plus Commands
+## SQL Statements vs. SQL*Plus Commands
 
 It is important to understand that SQL and SQL*Plus are not the same thing.
 
@@ -250,7 +270,7 @@ This distinction becomes important when moving SQL between different client appl
 
 ---
 
-# Oracle SQL Developer
+## Oracle SQL Developer
 
 Oracle SQL Developer is a graphical development environment for Oracle Database.
 
@@ -267,7 +287,7 @@ For SQL-Engineering-Lab, SQL Developer will primarily be used as the development
 
 ---
 
-# Connect Using SQL Developer
+## Connect Using SQL Developer
 
 Create a connection using the SQL-Engineering-Lab environment.
 
@@ -289,7 +309,7 @@ If the test succeeds, connect to the database.
 
 ---
 
-# Verify the SQL Developer Connection
+## Verify the SQL Developer Connection
 
 Open a SQL Worksheet and execute:
 
@@ -317,7 +337,7 @@ The same Oracle environment should be visible regardless of whether you use SQL*
 
 ---
 
-# SQL*Plus vs. SQL Developer
+## SQL*Plus vs. SQL Developer
 
 Both tools communicate with the same Oracle Database.
 
@@ -344,7 +364,7 @@ The distinction is a development convention used by SQL-Engineering-Lab.
 
 ---
 
-# SQL-Engineering-Lab Workflow
+## SQL-Engineering-Lab Workflow
 
 From this point forward, lessons in this repository will generally follow this workflow.
 
@@ -378,7 +398,7 @@ The repository itself remains the source of truth for finalized SQL.
 
 ---
 
-# Working with SQL Files
+## Working with SQL Files
 
 SQL written during experimentation should eventually be stored in the repository.
 
@@ -403,7 +423,7 @@ Finalized SQL should be stored in `.sql` files and managed in the repository.
 
 ---
 
-# Verify Both Clients
+## Verify Both Clients
 
 Before completing this lesson, verify the environment from both SQL clients.
 
@@ -434,7 +454,7 @@ This confirms that both clients are working against the same learning environmen
 
 ---
 
-# Exercises
+## Exercises
 
 Complete the following tasks.
 
@@ -451,7 +471,7 @@ Complete the following tasks.
 
 ---
 
-# Engineering Notes
+## Engineering Notes
 
 A database engineer should not depend entirely on a graphical interface.
 
@@ -473,7 +493,7 @@ Repository    → Preserve and Reproduce
 
 ---
 
-# Summary
+## Summary
 
 In this lesson, you learned:
 
@@ -490,8 +510,12 @@ You now have both the Oracle environment and the development tools required for 
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 **Lesson 04 — Users, Schemas, and Tablespaces**
 
 In the next lesson, you will examine the Oracle concepts already used to create `SQL_LAB` and learn how users, schemas, tablespaces, quotas, and privileges work together.
+
+---
+
+[← 前の課題](../lesson02_connect_to_freepdb1/course01_lesson02.md) · [Course 01 一覧](../course01_README.md) · [次の課題 →](../lesson04_users_schemas_tablespaces/course01_lesson04.md)

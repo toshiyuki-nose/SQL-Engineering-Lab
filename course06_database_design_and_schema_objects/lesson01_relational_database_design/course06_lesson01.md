@@ -1,4 +1,24 @@
-# Course 06 — Lesson 01: Relational Database Design
+# Course 06 · Lesson 01 — Relational Database Design
+
+[← 前の課題](../../course05_advanced_sql_queries/lesson06_query_refactoring/course05_lesson06.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson02_database_normalization/course06_lesson02.md)
+
+## 1行の意味を決める
+
+主キーと結合を復習します。Lesson 02 以降は専用の表を作るため、空き容量と権限を確認します。
+
+**予想してみよう**　本1冊に複数の著者がいるとき、著者名を1列に詰めると何が困りますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+著者ごとの検索や改名が難しくなります。本、著者、対応表の各1行を言葉で定義します。
+
+</details>
+
+**実行範囲**　参照のみ。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [演習SQL](course06_lesson01.sql)
+
 
 > **Understand the data model before changing the database.**
 
@@ -185,3 +205,7 @@ Using the verified PKs, FKs, and nullability, draw an ER diagram of the four tab
 ---
 
 **Learn by executing. Verify what happens. Understand why it works.**
+
+---
+
+[← 前の課題](../../course05_advanced_sql_queries/lesson06_query_refactoring/course05_lesson06.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../lesson02_database_normalization/course06_lesson02.md)

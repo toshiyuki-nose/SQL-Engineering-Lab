@@ -1,3 +1,5 @@
+-- Lab: course01_lesson04_sys | DBA READ | SQL*Plus from lesson directory
+-- Use a fresh dedicated session. Read the lesson before running this file.
 /*
 ==============================================================================
 SQL-Engineering-Lab
@@ -166,7 +168,7 @@ PROMPT Target User         : SQL_LAB
 PROMPT Account Status      : OPEN
 PROMPT Default Tablespace  : FREEPDB1_DATA
 PROMPT Temporary Tablespace: TEMP
-PROMPT Tablespace Quota    : UNLIMITED (MAX_BYTES = -1)
+PROMPT Tablespace Quota    : 50M (MAX_BYTES = 52428800)
 PROMPT
 PROMPT Expected SQL_LAB System Privileges:
 PROMPT   CREATE SEQUENCE

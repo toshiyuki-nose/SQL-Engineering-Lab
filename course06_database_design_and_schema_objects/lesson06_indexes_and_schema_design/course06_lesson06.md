@@ -1,4 +1,30 @@
-# Course 06 — Lesson 06: Indexes and Schema Design
+# Course 06 · Lesson 06 — Indexes and Schema Design
+
+[← 前の課題](../lesson05_sequences_and_identity_columns/course06_lesson05.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../../course07_practical_sql_foundations/lesson01_unverified_stock/course07_lesson01.md)
+
+## 検索に合う索引を考える
+
+主キーと結合を復習します。Lesson 02 以降は専用の表を作るため、空き容量と権限を確認します。
+
+**予想してみよう**　カテゴリと価格の複合索引は、価格だけの検索でも同じように使えますか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+先頭列を条件に含む場合と分けて検討します。小さな表の結果から性能を断定せず、更新時の負担も説明します。
+
+</details>
+
+**実行範囲**　専用オブジェクト作成・確定あり。削除は別途判断。SQL*Plus の開始位置はこの Lesson のフォルダーです。
+
+[実行前の確認](../../docs/learning_guide.md) · [任意の削除用SQL](course06_lesson06_cleanup.sql) · [演習SQL](course06_lesson06.sql)
+
+ログを取る場合は先にリポジトリ直下の PowerShell で保存先を用意します。既存ログは退避してください。
+
+```powershell
+New-Item -ItemType Directory -Force -Path 'course06_database_design_and_schema_objects/lesson06_indexes_and_schema_design/logs'
+```
+
 
 > **Index for a workload, not for every column.**
 
@@ -132,7 +158,7 @@ SET SERVEROUTPUT ON
 SET LINESIZE 180
 SET PAGESIZE 100
 SET TRIMSPOOL ON
-SPOOL logs/course06_lesson06_execution.log REPLACE
+SPOOL logs/course06_lesson06_execution.log CREATE
 @course06_lesson06.sql
 SPOOL OFF
 ```
@@ -140,7 +166,7 @@ SPOOL OFF
 For cleanup **only when needed**:
 
 ```sql
-SPOOL logs/course06_lesson06_cleanup.log REPLACE
+SPOOL logs/course06_lesson06_cleanup.log CREATE
 @course06_lesson06_cleanup.sql
 SPOOL OFF
 ```
@@ -160,3 +186,7 @@ Course 06 covered relational design, normalization, constraints, views, sequence
 ---
 
 **Learn by executing. Verify what happens. Understand why it works.**
+
+---
+
+[← 前の課題](../lesson05_sequences_and_identity_columns/course06_lesson05.md) · [Course 06 一覧](../course06_README.md) · [次の課題 →](../../course07_practical_sql_foundations/lesson01_unverified_stock/course07_lesson01.md)

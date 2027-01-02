@@ -1,10 +1,30 @@
-# Lesson 01 — Oracle Database Overview
+# Course 01 · Lesson 01 — Oracle Database Overview
+
+[← はじめに](../../README.md) · [Course 01 一覧](../course01_README.md) · [次の課題 →](../lesson02_connect_to_freepdb1/course01_lesson02.md)
+
+## 接続先を見分ける
+
+Oracle の構成と接続先を確認します。既存ユーザーがあれば作成手順を飛ばします。
+
+**予想してみよう**　同じ利用者名なら、どのデータベースで作業してもよいでしょうか。
+
+<details>
+<summary>予想を書いてから確認する</summary>
+
+接続先の PDB（独立したデータベース領域）も照合します。接続名だけで判断せず、どの表示を確認するか答えましょう。
+
+</details>
+
+**実行範囲**　読むだけ。
+
+[実行前の確認](../../docs/learning_guide.md)
+
 
 > Understand what Oracle Database is and how it is used throughout this course.
 
 ---
 
-# Overview
+## Overview
 
 Welcome to your first lesson in **SQL-Engineering-Lab**.
 
@@ -18,7 +38,7 @@ This lesson does **not** require any SQL knowledge.
 
 ---
 
-# Learning Objectives
+## Learning Objectives
 
 After completing this lesson, you will be able to:
 
@@ -31,7 +51,7 @@ After completing this lesson, you will be able to:
 
 ---
 
-# What is a Database?
+## What is a Database?
 
 A database is a collection of organized data.
 
@@ -49,7 +69,7 @@ Almost every modern application stores its data in a database.
 
 ---
 
-# What is Oracle Database?
+## What is Oracle Database?
 
 Oracle Database is a Relational Database Management System (RDBMS) developed by Oracle Corporation.
 
@@ -68,7 +88,7 @@ For this course, we use **Oracle Database Free**, which provides the core Oracle
 
 ---
 
-# Oracle Database Architecture
+## Oracle Database Architecture
 
 For this repository, you only need to understand the following high-level structure.
 
@@ -112,7 +132,7 @@ Each concept will be explained in later lessons.
 
 ---
 
-# Key Terms
+## Key Terms
 
 | Term | Description |
 |------|-------------|
@@ -128,7 +148,7 @@ Each concept will be explained in later lessons.
 
 ---
 
-# Why Oracle Database?
+## Why Oracle Database?
 
 There are many relational databases available today, including:
 
@@ -143,7 +163,7 @@ This repository focuses on Oracle Database Free because it offers a powerful env
 
 ---
 
-# What You Need to Remember
+## What You Need to Remember
 
 At this stage, remember only these points:
 
@@ -157,7 +177,7 @@ Everything else will be learned gradually.
 
 ---
 
-# Summary
+## Summary
 
 In this lesson, you learned:
 
@@ -172,7 +192,7 @@ You are now ready to connect to Oracle Database.
 
 ---
 
-# Exercises
+## Exercises
 
 Answer the following questions.
 
@@ -188,8 +208,12 @@ Answer the following questions.
 
 ---
 
-# Next Lesson
+## Next Lesson
 
 **Lesson 02 — Connect to FREEPDB1**
 
 In the next lesson, you will connect to Oracle Database Free and verify your working environment.
+
+---
+
+[← はじめに](../../README.md) · [Course 01 一覧](../course01_README.md) · [次の課題 →](../lesson02_connect_to_freepdb1/course01_lesson02.md)
